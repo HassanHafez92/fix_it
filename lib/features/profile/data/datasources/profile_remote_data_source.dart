@@ -58,14 +58,27 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
 
   @override
   Future<UserProfileEntity> fetchUserProfile(String userId) async {
+    // NOTE: This implementation previously returned a hard-coded profile
+    // (John Doe) for any userId which caused the UI to show the wrong
+    // profile for the signed-in user. For now we return a deterministic
+    // profile derived from the requested userId so callers receive a
+    // user-specific result. In production this method should call a real
+    // backend (Firestore) to fetch the user's profile document.
+
+    final idShort = userId.length > 6 ? userId.substring(0, 6) : userId;
+    final fullName = 'User $idShort';
+    final email = '$idShort@example.com';
+    final avatarUrl =
+        'https://ui-avatars.com/api/?name=${Uri.encodeComponent(fullName)}&background=007bff&color=fff';
+
     return UserProfileEntity(
       id: userId,
-      fullName: 'John Doe',
-      email: 'john.doe@example.com',
-      phoneNumber: '+1 (555) 123-4567',
-      profilePictureUrl: '',
-      bio: 'Professional service provider.',
-      createdAt: DateTime(2020, 1, 1),
+      fullName: fullName,
+      email: email,
+      phoneNumber: '',
+      profilePictureUrl: avatarUrl,
+      bio: '',
+      createdAt: DateTime.now().subtract(const Duration(days: 365)),
       updatedAt: DateTime.now(),
     );
   }

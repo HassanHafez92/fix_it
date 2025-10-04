@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
 import 'package:fix_it/l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import 'package:fix_it/core/utils/app_routes.dart';
@@ -239,6 +240,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
               ),
             ),
           ],
+          icon: Icon(Icons.more_vert, color: theme.primaryColor),
         ),
       ],
     );
@@ -248,6 +250,11 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
     return BlocBuilder<AuthBloc, AuthState>(
       bloc: _getAuthBloc(context),
       builder: (context, state) {
+        // Temporary debug: log auth state to help diagnose startup behavior.
+        // Remove this once we've confirmed the welcome section receives
+        // the expected AuthAuthenticated state.
+        // ignore: avoid_print
+        debugPrint('DashboardHomeTab: Auth state -> $state');
         // Loading states: show an inline progress indicator to avoid a
         // completely blank welcome area while auth status initializes.
         if (state is AuthInitial || state is AuthLoading) {
@@ -344,6 +351,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
         // Authenticated: show personalized welcome info.
         String userName = '';
         String userType = '';
+        String? userPhotoUrl;
         if (state is AuthAuthenticated) {
           // Prefer first name from fullName; fall back to email, then a generic label.
           final full = state.user.fullName.trim();
@@ -356,6 +364,9 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
           }
 
           final ut = state.user.userType.trim().toLowerCase();
+          // Profile picture (may be null). Prefer an explicit profilePictureUrl
+          // field if available on the user model.
+          userPhotoUrl = (state.user.profilePictureUrl ?? '').trim();
           if (ut == 'client') {
             userType = 'Client';
           } else if (ut.isNotEmpty) {
@@ -432,14 +443,43 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                       ],
                     ),
                   ),
-                  CircleAvatar(
-                    radius: 25,
-                    backgroundColor:
-                        Colors.white.withAlpha((0.2 * 255).round()),
-                    child: Icon(
-                      Icons.person,
-                      color: Colors.white,
-                      size: 28,
+                  // Avatar: use CachedNetworkImage inside a ClipOval to provide
+                  // explicit loading and error builders. This gives us control
+                  // over placeholders (shimmer, asset) and error UI.
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withAlpha((0.2 * 255).round()),
+                    ),
+                    child: ClipOval(
+                      child: (userPhotoUrl != null && userPhotoUrl.isNotEmpty)
+                          ? CachedNetworkImage(
+                              imageUrl: userPhotoUrl,
+                              fit: BoxFit.cover,
+                              placeholder: (context, url) => Container(
+                                color:
+                                    Colors.white.withAlpha((0.2 * 255).round()),
+                                child: const Center(
+                                  child: SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              errorWidget: (context, url, error) => Image.asset(
+                                'assets/images/placeholder_profile.png',
+                                fit: BoxFit.cover,
+                              ),
+                            )
+                          : Image.asset(
+                              'assets/images/placeholder_profile.png',
+                              fit: BoxFit.cover,
+                            ),
                     ),
                   ),
                 ],

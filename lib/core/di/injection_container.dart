@@ -289,7 +289,11 @@ void _initAuth() {
       () => ClientSignUpUseCase(repository: sl<AuthRepository>()));
 
   // Blocs
-  sl.registerFactory(() => AuthBloc(
+  // Provide a single AuthBloc instance application-wide so calls to
+  // `di.sl<AuthBloc>()` return the same instance. This prevents accidentally
+  // creating multiple AuthBloc instances (which would cause widgets that
+  // fallback to DI to observe a fresh AuthInitial state).
+  sl.registerLazySingleton(() => AuthBloc(
         authService: sl<AuthService>(),
       ));
   sl.registerFactory(() => ClientSignUpBloc(

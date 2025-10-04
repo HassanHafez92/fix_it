@@ -2,6 +2,8 @@
 
 part of 'api_client.dart';
 
+// dart format off
+
 // **************************************************************************
 // RetrofitGenerator
 // **************************************************************************
@@ -208,13 +210,9 @@ class _ApiClient implements ApiClient {
     final _result = await _dio.fetch<List<dynamic>>(_options);
     late List<ReviewModel> _value;
     try {
-      if (_result.data != null) {
-        _value = _result.data!
-            .map((dynamic i) => ReviewModel.fromJson(i as Map<String, dynamic>))
-            .toList();
-      } else {
-        _value = [];
-      }
+      _value = _result.data!
+          .map((dynamic i) => ReviewModel.fromJson(i as Map<String, dynamic>))
+          .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -245,12 +243,7 @@ class _ApiClient implements ApiClient {
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late ReviewModel _value;
     try {
-      if (_result.data != null) {
-        _value = ReviewModel.fromJson(_result.data!);
-      } else {
-        throw Exception(
-            'Failed to submit review: No data returned from server');
-      }
+      _value = ReviewModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -723,3 +716,5 @@ class _ApiClient implements ApiClient {
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
 }
+
+// dart format on
