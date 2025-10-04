@@ -1,4 +1,3 @@
-
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -38,7 +37,8 @@ void main() {
       'should return UserEntity when the call to repository is successful',
       () async {
         // arrange
-        when(() => mockAuthRepository.signIn(email: any(named: 'email'), password: any(named: 'password')))
+        when(() => mockAuthRepository.signIn(
+                email: any(named: 'email'), password: any(named: 'password')))
             .thenAnswer((_) async => Right(tUser));
 
         // act
@@ -49,7 +49,8 @@ void main() {
 
         // assert
         expect(result, Right(tUser));
-        verify(() => mockAuthRepository.signIn(email: tEmail, password: tPassword));
+        verify(() =>
+            mockAuthRepository.signIn(email: tEmail, password: tPassword));
         verifyNoMoreInteractions(mockAuthRepository);
       },
     );
@@ -59,7 +60,8 @@ void main() {
       () async {
         // arrange
         final tFailure = AuthenticationFailure('Sign in failed');
-        when(() => mockAuthRepository.signIn(email: any(named: 'email'), password: any(named: 'password')))
+        when(() => mockAuthRepository.signIn(
+                email: any(named: 'email'), password: any(named: 'password')))
             .thenAnswer((_) async => Left(tFailure));
 
         // act
@@ -70,7 +72,8 @@ void main() {
 
         // assert
         expect(result, Left(tFailure));
-        verify(() => mockAuthRepository.signIn(email: tEmail, password: tPassword));
+        verify(() =>
+            mockAuthRepository.signIn(email: tEmail, password: tPassword));
         verifyNoMoreInteractions(mockAuthRepository);
       },
     );

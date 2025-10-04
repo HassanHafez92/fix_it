@@ -123,8 +123,6 @@ class ServicesLoaded extends ServicesState {
   }
 }
 
-
-
 /// ServicesError
 ///
 /// Business Rules:

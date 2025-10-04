@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 
 import '../entities/user_entity.dart';
@@ -28,12 +27,23 @@ import 'usecase.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class TechnicianSignUpUseCase extends UseCase<UserEntity, TechnicianSignUpParams> {
+class TechnicianSignUpUseCase
+    extends UseCase<UserEntity, TechnicianSignUpParams> {
   final AuthRepository repository;
 
   TechnicianSignUpUseCase({required this.repository});
 
   @override
+
+  /// Executes the technician (provider) sign up flow using the provided params.
+  ///
+  /// Parameters:
+  /// - [params]: A [TechnicianSignUpParams] containing registration data
+  ///   including profession.
+  ///
+  /// Returns:
+  /// A [Future<UserEntity>] which completes with the registered user
+  /// on success. Throws an [Exception] on failure.
   Future<UserEntity> call(TechnicianSignUpParams params) async {
     try {
       final result = await repository.signUp(
@@ -43,9 +53,10 @@ class TechnicianSignUpUseCase extends UseCase<UserEntity, TechnicianSignUpParams
         phoneNumber: params.phoneNumber,
         userType: 'technician',
       );
-      
+
       return result.fold(
-        (failure) => throw Exception('Failed to sign up as technician: ${failure.message}'),
+        (failure) => throw Exception(
+            'Failed to sign up as technician: ${failure.message}'),
         (userEntity) => userEntity,
       );
     } catch (e) {
@@ -93,5 +104,6 @@ class TechnicianSignUpParams extends Equatable {
   });
 
   @override
-  List<Object?> get props => [fullName, email, password, phoneNumber, profession];
+  List<Object?> get props =>
+      [fullName, email, password, phoneNumber, profession];
 }

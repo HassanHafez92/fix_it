@@ -252,7 +252,7 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen> {
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          value: _selectedProfession,
+                          initialValue: _selectedProfession,
                           decoration: InputDecoration(
                             hintText: l10n.selectYourProfession,
                             prefixIcon: const Icon(Icons.work_outline),
@@ -383,7 +383,8 @@ class _TechnicianSignUpScreenState extends State<TechnicianSignUpScreen> {
                               _acceptTerms = value ?? false;
                             });
                           },
-                          activeColor: theme.primaryColor,
+                          // Intentionally not setting a custom fillColor here to avoid
+                          // depending on deprecated MaterialStateProperty layers.
                         ),
                         Expanded(
                           child: GestureDetector(

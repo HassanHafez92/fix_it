@@ -29,14 +29,16 @@ import '../repositories/booking_repository.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class CreateBookingUseCase implements UseCase<BookingEntity, CreateBookingParams> {
+class CreateBookingUseCase
+    implements UseCase<BookingEntity, CreateBookingParams> {
   final BookingRepository repository;
 
   CreateBookingUseCase(this.repository);
 
   @override
-  Future<Either<Failure, BookingEntity>> call(CreateBookingParams params) async {
-    return await repository.createBooking(
+  Future<Either<Failure, BookingEntity>> call(
+      CreateBookingParams params) async {
+    return repository.createBooking(
       providerId: params.providerId,
       serviceId: params.serviceId,
       scheduledDate: params.scheduledDate,

@@ -31,10 +31,12 @@ part 'technician_sign_up_event.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class TechnicianSignUpBloc extends Bloc<TechnicianSignUpEvent, TechnicianSignUpState> {
+class TechnicianSignUpBloc
+    extends Bloc<TechnicianSignUpEvent, TechnicianSignUpState> {
   final TechnicianSignUpUseCase technicianSignUpUseCase;
 
-  TechnicianSignUpBloc({required this.technicianSignUpUseCase}) : super(TechnicianSignUpInitial()) {
+  TechnicianSignUpBloc({required this.technicianSignUpUseCase})
+      : super(TechnicianSignUpInitial()) {
     on<TechnicianSignUpSubmitted>(_onTechnicianSignUpSubmitted);
   }
 

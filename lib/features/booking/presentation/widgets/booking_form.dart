@@ -67,15 +67,16 @@ class _BookingFormState extends State<BookingForm> {
   final List<File> _selectedImages = [];
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     _addressController.text = widget.address ?? '';
@@ -83,15 +84,16 @@ class _BookingFormState extends State<BookingForm> {
   }
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _addressController.dispose();
     _notesController.dispose();
@@ -99,15 +101,16 @@ class _BookingFormState extends State<BookingForm> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -245,9 +248,8 @@ class _BookingFormState extends State<BookingForm> {
             TextField(
               controller: _notesController,
               decoration: InputDecoration(
-        labelText: AppLocalizations.of(context)!.describeIssueLabel,
-        hintText:
-          AppLocalizations.of(context)!.describeIssueHint,
+                labelText: AppLocalizations.of(context)!.describeIssueLabel,
+                hintText: AppLocalizations.of(context)!.describeIssueHint,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -315,7 +317,8 @@ class _BookingFormState extends State<BookingForm> {
                 ),
                 value: widget.isUrgent,
                 onChanged: widget.onUrgentChanged,
-                activeColor: Colors.orange,
+                // activeColor is deprecated. Use activeThumbColor instead.
+                activeThumbColor: Colors.orange,
                 secondary: Icon(
                   widget.isUrgent ? Icons.flash_on : Icons.flash_off,
                   color: widget.isUrgent ? Colors.orange : Colors.grey[600],
@@ -337,8 +340,8 @@ class _BookingFormState extends State<BookingForm> {
                         color: Colors.orange[700], size: 20),
                     const SizedBox(width: 8),
                     Expanded(
-            child: Text(
-              AppLocalizations.of(context)!.urgentServicesNote,
+                      child: Text(
+                        AppLocalizations.of(context)!.urgentServicesNote,
                         style: GoogleFonts.cairo(
                           fontSize: 12,
                           color: Colors.orange[700],
@@ -568,7 +571,9 @@ class _BookingFormState extends State<BookingForm> {
     } catch (e) {
       // Handle error
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${AppLocalizations.of(context)!.failedToPickImage}: $e')),
+        SnackBar(
+            content:
+                Text('${AppLocalizations.of(context)!.failedToPickImage}: $e')),
       );
     }
   }
@@ -597,8 +602,9 @@ class _BookingFormState extends State<BookingForm> {
     try {
       final serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.locationServicesDisabled)));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content:
+                Text(AppLocalizations.of(context)!.locationServicesDisabled)));
         return;
       }
 
@@ -606,16 +612,17 @@ class _BookingFormState extends State<BookingForm> {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.locationPermissionDenied)));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(
+                  AppLocalizations.of(context)!.locationPermissionDenied)));
           return;
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-      content: Text(
-        'Location permissions are permanently denied. Please enable them in settings.')));
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text(
+                'Location permissions are permanently denied. Please enable them in settings.')));
         return;
       }
 
@@ -638,8 +645,9 @@ class _BookingFormState extends State<BookingForm> {
         // Ignore reverse-geocoding failure
       }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.currentLocationDetected)));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content:
+              Text(AppLocalizations.of(context)!.currentLocationDetected)));
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Failed to get location: $e')),
@@ -709,9 +717,9 @@ class _BookingFormState extends State<BookingForm> {
                       child: ElevatedButton(
                         onPressed: () async {
                           if (picked == null) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(AppLocalizations.of(context)!.tapOnMapToPickLocation)));
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                                content: Text(AppLocalizations.of(context)!
+                                    .tapOnMapToPickLocation)));
                             return;
                           }
                           widget.onLocationSelected(
@@ -727,10 +735,10 @@ class _BookingFormState extends State<BookingForm> {
                               widget.onAddressChanged(address);
                             }
                           } catch (_) {}
-              Navigator.of(ctx).pop();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(AppLocalizations.of(context)!.locationSelectedFromMap)));
+                          Navigator.of(ctx).pop();
+                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                              content: Text(AppLocalizations.of(context)!
+                                  .locationSelectedFromMap)));
                         },
                         child: const Text('Select Location'),
                       ),

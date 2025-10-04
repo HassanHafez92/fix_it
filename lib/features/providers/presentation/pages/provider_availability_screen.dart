@@ -51,15 +51,16 @@ class _ProviderAvailabilityScreenState
   Map<DateTime, List<TimeOfDay>> _availability = {};
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     _selectedDay = _focusedDay;
@@ -74,15 +75,16 @@ class _ProviderAvailabilityScreenState
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(

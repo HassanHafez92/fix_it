@@ -34,6 +34,6 @@ class GetChatListUseCase implements UseCase<List<ChatEntity>, NoParams> {
 
   @override
   Future<Either<Failure, List<ChatEntity>>> call(NoParams params) async {
-    return await repository.getChatList();
+    return repository.getChatList();
   }
 }

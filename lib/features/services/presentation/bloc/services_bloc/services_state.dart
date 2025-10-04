@@ -136,12 +136,12 @@ class ServicesLoaded extends ServicesState {
 
   @override
   List<Object> get props => [
-    services,
-    categories,
-    filteredServices,
-    selectedCategory ?? '',
-    searchQuery,
-  ];
+        services,
+        categories,
+        filteredServices,
+        selectedCategory ?? '',
+        searchQuery,
+      ];
 }
 
 /// ServicesError

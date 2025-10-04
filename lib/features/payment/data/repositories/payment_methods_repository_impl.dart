@@ -8,7 +8,7 @@ import '../datasources/payment_methods_remote_data_source.dart';
 import '../models/payment_method_model.dart';
 
 /// Implementation of PaymentMethodsRepository that handles both remote and local data sources.
-/// 
+///
 /// This repository implements the cache-first strategy:
 /// 1. Try to get data from cache first (if available and valid)
 /// 2. If cache miss or invalid, fetch from remote source
@@ -26,7 +26,8 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   });
 
   @override
-  Future<Either<Failure, List<PaymentMethodEntity>>> getPaymentMethods(String userId) async {
+  Future<Either<Failure, List<PaymentMethodEntity>>> getPaymentMethods(
+      String userId) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
@@ -34,41 +35,53 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
 
       // Try to get from cache first
       try {
-        final cachedPaymentMethods = await localDataSource.getCachedPaymentMethods(userId);
+        final cachedPaymentMethods =
+            await localDataSource.getCachedPaymentMethods(userId);
 
         // If we have cached data and no internet, return cached data
         if (!isConnected && cachedPaymentMethods.isNotEmpty) {
-          return Right(cachedPaymentMethods.map((model) => model.toEntity()).toList());
+          return Right(
+              cachedPaymentMethods.map((model) => model.toEntity()).toList());
         }
 
         // If we have internet, try to get fresh data
         if (isConnected) {
           try {
-            final remotePaymentMethods = await remoteDataSource.getPaymentMethods(userId);
+            final remotePaymentMethods =
+                await remoteDataSource.getPaymentMethods(userId);
 
             // Cache the fresh data
-            await localDataSource.cachePaymentMethods(userId, remotePaymentMethods);
+            await localDataSource.cachePaymentMethods(
+                userId, remotePaymentMethods);
 
-            return Right(remotePaymentMethods.map((model) => model.toEntity()).toList());
+            return Right(
+                remotePaymentMethods.map((model) => model.toEntity()).toList());
           } catch (e) {
             // If remote fails but we have cached data, return cached data
             if (cachedPaymentMethods.isNotEmpty) {
-              return Right(cachedPaymentMethods.map((model) => model.toEntity()).toList());
+              return Right(cachedPaymentMethods
+                  .map((model) => model.toEntity())
+                  .toList());
             }
             rethrow;
           }
         }
 
         // Return cached data if available
-        return Right(cachedPaymentMethods.map((model) => model.toEntity()).toList());
+        return Right(
+            cachedPaymentMethods.map((model) => model.toEntity()).toList());
       } catch (cacheError) {
         // No cached data, try remote if connected
         if (isConnected) {
-          final remotePaymentMethods = await remoteDataSource.getPaymentMethods(userId);
-          await localDataSource.cachePaymentMethods(userId, remotePaymentMethods);
-          return Right(remotePaymentMethods.map((model) => model.toEntity()).toList());
+          final remotePaymentMethods =
+              await remoteDataSource.getPaymentMethods(userId);
+          await localDataSource.cachePaymentMethods(
+              userId, remotePaymentMethods);
+          return Right(
+              remotePaymentMethods.map((model) => model.toEntity()).toList());
         } else {
-          return Left(NetworkFailure('No internet connection and no cached data available'));
+          return Left(NetworkFailure(
+              'No internet connection and no cached data available'));
         }
       }
     } catch (e) {
@@ -77,37 +90,48 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   }
 
   @override
-  Future<Either<Failure, PaymentMethodEntity>> addPaymentMethod(PaymentMethodEntity paymentMethod) async {
+  Future<Either<Failure, PaymentMethodEntity>> addPaymentMethod(
+      PaymentMethodEntity paymentMethod) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
       final isConnected = !connectivityResult.contains(ConnectivityResult.none);
 
       if (!isConnected) {
-        return Left(NetworkFailure('No internet connection. Cannot add payment method.'));
+        return Left(NetworkFailure(
+            'No internet connection. Cannot add payment method.'));
       }
 
       // Convert entity to model
       final paymentMethodModel = PaymentMethodModel.fromEntity(paymentMethod);
 
       // Add payment method remotely
-      final addedPaymentMethod = await remoteDataSource.addPaymentMethod(paymentMethodModel);
+      final addedPaymentMethod =
+          await remoteDataSource.addPaymentMethod(paymentMethodModel);
 
       // Update local cache
       try {
-        final cachedPaymentMethods = await localDataSource.getCachedPaymentMethods(paymentMethod.userId);
-        final updatedPaymentMethods = [...cachedPaymentMethods, addedPaymentMethod];
-        await localDataSource.cachePaymentMethods(paymentMethod.userId, updatedPaymentMethods);
+        final cachedPaymentMethods =
+            await localDataSource.getCachedPaymentMethods(paymentMethod.userId);
+        final updatedPaymentMethods = [
+          ...cachedPaymentMethods,
+          addedPaymentMethod
+        ];
+        await localDataSource.cachePaymentMethods(
+            paymentMethod.userId, updatedPaymentMethods);
 
         // If this is the default payment method, cache it
         if (addedPaymentMethod.isDefault) {
-          await localDataSource.cacheDefaultPaymentMethod(paymentMethod.userId, addedPaymentMethod);
+          await localDataSource.cacheDefaultPaymentMethod(
+              paymentMethod.userId, addedPaymentMethod);
         }
       } catch (cacheError) {
         // If cache update fails, just refresh the cache
         try {
-          final allPaymentMethods = await remoteDataSource.getPaymentMethods(paymentMethod.userId);
-          await localDataSource.cachePaymentMethods(paymentMethod.userId, allPaymentMethods);
+          final allPaymentMethods =
+              await remoteDataSource.getPaymentMethods(paymentMethod.userId);
+          await localDataSource.cachePaymentMethods(
+              paymentMethod.userId, allPaymentMethods);
         } catch (e) {
           // Cache refresh failed, but main operation succeeded
         }
@@ -120,34 +144,43 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   }
 
   @override
-  Future<Either<Failure, PaymentMethodEntity>> updatePaymentMethod(PaymentMethodEntity paymentMethod) async {
+  Future<Either<Failure, PaymentMethodEntity>> updatePaymentMethod(
+      PaymentMethodEntity paymentMethod) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
       final isConnected = !connectivityResult.contains(ConnectivityResult.none);
 
       if (!isConnected) {
-        return Left(NetworkFailure('No internet connection. Cannot update payment method.'));
+        return Left(NetworkFailure(
+            'No internet connection. Cannot update payment method.'));
       }
 
       // Convert entity to model
       final paymentMethodModel = PaymentMethodModel.fromEntity(paymentMethod);
 
       // Update payment method remotely
-      final updatedPaymentMethod = await remoteDataSource.updatePaymentMethod(paymentMethodModel);
+      final updatedPaymentMethod =
+          await remoteDataSource.updatePaymentMethod(paymentMethodModel);
 
       // Update local cache
       try {
-        final cachedPaymentMethods = await localDataSource.getCachedPaymentMethods(paymentMethod.userId);
+        final cachedPaymentMethods =
+            await localDataSource.getCachedPaymentMethods(paymentMethod.userId);
         final updatedPaymentMethods = cachedPaymentMethods.map((cached) {
-          return cached.id == updatedPaymentMethod.id ? updatedPaymentMethod : cached;
+          return cached.id == updatedPaymentMethod.id
+              ? updatedPaymentMethod
+              : cached;
         }).toList();
-        await localDataSource.cachePaymentMethods(paymentMethod.userId, updatedPaymentMethods);
+        await localDataSource.cachePaymentMethods(
+            paymentMethod.userId, updatedPaymentMethods);
       } catch (cacheError) {
         // If cache update fails, just refresh the cache
         try {
-          final allPaymentMethods = await remoteDataSource.getPaymentMethods(paymentMethod.userId);
-          await localDataSource.cachePaymentMethods(paymentMethod.userId, allPaymentMethods);
+          final allPaymentMethods =
+              await remoteDataSource.getPaymentMethods(paymentMethod.userId);
+          await localDataSource.cachePaymentMethods(
+              paymentMethod.userId, allPaymentMethods);
         } catch (e) {
           // Cache refresh failed, but main operation succeeded
         }
@@ -160,14 +193,16 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> deletePaymentMethod(String paymentMethodId) async {
+  Future<Either<Failure, void>> deletePaymentMethod(
+      String paymentMethodId) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
       final isConnected = !connectivityResult.contains(ConnectivityResult.none);
 
       if (!isConnected) {
-        return Left(NetworkFailure('No internet connection. Cannot delete payment method.'));
+        return Left(NetworkFailure(
+            'No internet connection. Cannot delete payment method.'));
       }
 
       // Delete payment method remotely
@@ -191,14 +226,16 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> setDefaultPaymentMethod(String userId, String paymentMethodId) async {
+  Future<Either<Failure, void>> setDefaultPaymentMethod(
+      String userId, String paymentMethodId) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
       final isConnected = !connectivityResult.contains(ConnectivityResult.none);
 
       if (!isConnected) {
-        return Left(NetworkFailure('No internet connection. Cannot set default payment method.'));
+        return Left(NetworkFailure(
+            'No internet connection. Cannot set default payment method.'));
       }
 
       // Set default payment method remotely
@@ -206,12 +243,14 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
 
       // Update local cache
       try {
-        final cachedPaymentMethods = await localDataSource.getCachedPaymentMethods(userId);
+        final cachedPaymentMethods =
+            await localDataSource.getCachedPaymentMethods(userId);
         final updatedPaymentMethods = cachedPaymentMethods.map((method) {
           return method.copyWith(isDefault: method.id == paymentMethodId);
         }).toList();
 
-        await localDataSource.cachePaymentMethods(userId, updatedPaymentMethods);
+        await localDataSource.cachePaymentMethods(
+            userId, updatedPaymentMethods);
 
         // Cache the new default payment method
         final defaultMethod = updatedPaymentMethods.firstWhere(
@@ -221,7 +260,8 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
       } catch (cacheError) {
         // If cache update fails, just refresh the cache
         try {
-          final allPaymentMethods = await remoteDataSource.getPaymentMethods(userId);
+          final allPaymentMethods =
+              await remoteDataSource.getPaymentMethods(userId);
           await localDataSource.cachePaymentMethods(userId, allPaymentMethods);
         } catch (e) {
           // Cache refresh failed, but main operation succeeded
@@ -235,7 +275,8 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   }
 
   @override
-  Future<Either<Failure, PaymentMethodEntity?>> getDefaultPaymentMethod(String userId) async {
+  Future<Either<Failure, PaymentMethodEntity?>> getDefaultPaymentMethod(
+      String userId) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
@@ -243,7 +284,8 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
 
       // Try to get from cache first
       try {
-        final cachedDefaultMethod = await localDataSource.getCachedDefaultPaymentMethod(userId);
+        final cachedDefaultMethod =
+            await localDataSource.getCachedDefaultPaymentMethod(userId);
 
         // If we have cached data and no internet, return cached data
         if (!isConnected && cachedDefaultMethod != null) {
@@ -253,10 +295,12 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
         // If we have internet, try to get fresh data
         if (isConnected) {
           try {
-            final remoteDefaultMethod = await remoteDataSource.getDefaultPaymentMethod(userId);
+            final remoteDefaultMethod =
+                await remoteDataSource.getDefaultPaymentMethod(userId);
 
             // Cache the fresh data
-            await localDataSource.cacheDefaultPaymentMethod(userId, remoteDefaultMethod);
+            await localDataSource.cacheDefaultPaymentMethod(
+                userId, remoteDefaultMethod);
 
             return Right(remoteDefaultMethod?.toEntity());
           } catch (e) {
@@ -273,11 +317,14 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
       } catch (cacheError) {
         // No cached data, try remote if connected
         if (isConnected) {
-          final remoteDefaultMethod = await remoteDataSource.getDefaultPaymentMethod(userId);
-          await localDataSource.cacheDefaultPaymentMethod(userId, remoteDefaultMethod);
+          final remoteDefaultMethod =
+              await remoteDataSource.getDefaultPaymentMethod(userId);
+          await localDataSource.cacheDefaultPaymentMethod(
+              userId, remoteDefaultMethod);
           return Right(remoteDefaultMethod?.toEntity());
         } else {
-          return Left(NetworkFailure('No internet connection and no cached data available'));
+          return Left(NetworkFailure(
+              'No internet connection and no cached data available'));
         }
       }
     } catch (e) {
@@ -286,14 +333,16 @@ class PaymentMethodsRepositoryImpl implements PaymentMethodsRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> validatePaymentMethod(String paymentMethodId) async {
+  Future<Either<Failure, bool>> validatePaymentMethod(
+      String paymentMethodId) async {
     try {
       // Check internet connectivity
       final connectivityResult = await connectivity.checkConnectivity();
       final isConnected = !connectivityResult.contains(ConnectivityResult.none);
 
       if (!isConnected) {
-        return Left(NetworkFailure('No internet connection. Cannot validate payment method.'));
+        return Left(NetworkFailure(
+            'No internet connection. Cannot validate payment method.'));
       }
 
       // This would typically involve calling a payment gateway API

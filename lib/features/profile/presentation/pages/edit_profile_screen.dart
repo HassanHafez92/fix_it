@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/features/profile/presentation/bloc/user_profile_bloc/user_profile_bloc.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
-import 'package:fix_it/features/profile/presentation/bloc/user_profile_event.dart' hide UserProfileEvent;
+import 'package:fix_it/features/profile/presentation/bloc/user_profile_event.dart'
+    hide UserProfileEvent;
 import 'package:fix_it/features/profile/domain/entities/user_profile_entity.dart';
 
 /// EditProfileScreen
@@ -45,15 +46,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _professionController = TextEditingController();
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load user profile when the screen initializes. Use a post-frame
@@ -67,15 +69,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
@@ -85,15 +88,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -128,7 +132,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               _nameController.text = state.userProfile['name'] ?? '';
               _emailController.text = state.userProfile['email'] ?? '';
               _phoneController.text = state.userProfile['phone'] ?? '';
-              _professionController.text = state.userProfile['profession'] ?? '';
+              _professionController.text =
+                  state.userProfile['profession'] ?? '';
 
               return _buildEditProfileForm(context, state);
             } else if (state is UserProfileUpdating) {
@@ -145,7 +150,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () {
-                        safeAddEvent<UserProfileBloc>(context, LoadUserProfileEvent());
+                        safeAddEvent<UserProfileBloc>(
+                            context, LoadUserProfileEvent());
                       },
                       child: const Text('Try Again'),
                     ),
@@ -211,7 +217,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 if (value == null || value.isEmpty) {
                   return 'Please enter your email';
                 }
-                if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                    .hasMatch(value)) {
                   return 'Please enter a valid email';
                 }
                 return null;
@@ -281,12 +288,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             'email': _emailController.text.trim(),
                             'phone': _phoneController.text.trim(),
                           };
-                          
+
                           // Add profession if it's a provider
                           if (isProvider) {
-                            updatedProfile['profession'] = _professionController.text.trim();
+                            updatedProfile['profession'] =
+                                _professionController.text.trim();
                           }
-                          
+
                           // Create a UserProfileEntity from the map
                           final userProfileEntity = UserProfileEntity(
                             id: blocState.userProfile['id'] ?? '',
@@ -296,10 +304,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             createdAt: DateTime.now(),
                             updatedAt: DateTime.now(),
                           );
-                          
+
                           safeAddEvent<UserProfileBloc>(
                             context,
-                            UpdateUserProfile(userProfileEntity) as UserProfileEvent,
+                            UpdateUserProfile(userProfileEntity)
+                                as UserProfileEvent,
                           );
                         }
                       }

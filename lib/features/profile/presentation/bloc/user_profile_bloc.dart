@@ -6,6 +6,7 @@ import '../../../../core/services/file_upload_service.dart';
 import '../../../../core/di/injection_container.dart';
 import 'user_profile_event.dart';
 import 'user_profile_state.dart';
+
 /// UserProfileBloc
 ///
 /// Business rules:
@@ -16,7 +17,6 @@ import 'user_profile_state.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class UserProfileBloc extends Bloc<UserProfileEvent, UserProfileState> {
   final GetUserProfileUseCase getUserProfile;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fix_it/l10n/app_localizations.dart';
+
 /// EmptyNotifications
 ///
 /// Business rules:
@@ -21,8 +22,6 @@ import 'package:fix_it/l10n/app_localizations.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class EmptyNotifications extends StatelessWidget {
   final bool hasFilter;
@@ -33,27 +32,28 @@ class EmptyNotifications extends StatelessWidget {
     this.hasFilter = false,
     this.onClearFilter,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;

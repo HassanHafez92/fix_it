@@ -28,14 +28,16 @@ import 'package:fix_it/features/chat/domain/repositories/chat_repository.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class GetChatMessagesUseCase implements UseCase<List<MessageEntity>, GetChatMessagesParams> {
+class GetChatMessagesUseCase
+    implements UseCase<List<MessageEntity>, GetChatMessagesParams> {
   final ChatRepository repository;
 
   GetChatMessagesUseCase(this.repository);
 
   @override
-  Future<Either<Failure, List<MessageEntity>>> call(GetChatMessagesParams params) async {
-    return await repository.getChatMessages(params.chatId);
+  Future<Either<Failure, List<MessageEntity>>> call(
+      GetChatMessagesParams params) async {
+    return repository.getChatMessages(params.chatId);
   }
 }
 

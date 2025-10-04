@@ -26,12 +26,14 @@ import 'package:geocoding/geocoding.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// LocationService
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class LocationService {
+abstract
+
+    /// LocationService
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class LocationService {
   Future<bool> requestLocationPermission();
   Future<Position?> getCurrentLocation();
   Future<String?> getAddressFromCoordinates(double latitude, double longitude);

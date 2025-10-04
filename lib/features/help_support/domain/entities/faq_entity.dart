@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 /// FAQEntity
 ///
 /// Business rules:
@@ -9,7 +10,6 @@ import 'package:equatable/equatable.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class FAQEntity extends Equatable {
   final String id;
@@ -49,6 +49,7 @@ class FAQEntity extends Equatable {
   @override
   List<Object> get props => [id, question, answer, category, order, isExpanded];
 }
+
 /// ContactInfoEntity
 ///
 /// Business rules:
@@ -59,7 +60,6 @@ class FAQEntity extends Equatable {
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class ContactInfoEntity extends Equatable {
   final String id;

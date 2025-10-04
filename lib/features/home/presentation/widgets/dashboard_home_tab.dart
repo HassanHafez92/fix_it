@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
@@ -33,15 +31,16 @@ class DashboardHomeTab extends StatefulWidget {
 
 class _DashboardHomeTabState extends State<DashboardHomeTab> {
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load recent bookings and notifications after first frame to ensure providers are available
@@ -68,16 +67,26 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
     }
   }
 
+  // AuthBloc DI fallback helper: prefer context-provided AuthBloc, else use global DI
+  AuthBloc _getAuthBloc(BuildContext ctx) {
+    try {
+      return ctx.read<AuthBloc>();
+    } catch (_) {
+      return di.sl<AuthBloc>();
+    }
+  }
+
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -182,7 +191,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
               case 'help':
                 Navigator.pushNamed(context, AppRoutes.help);
                 break;
-                case 'logout':
+              case 'logout':
                 safeAddEvent<AuthBloc>(context, SignOutEvent());
                 break;
             }
@@ -224,7 +233,8 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                 children: [
                   Icon(Icons.logout, color: Colors.red),
                   SizedBox(width: 8),
-                  Text(AppLocalizations.of(context)!.logoutTitle, style: TextStyle(color: Colors.red)),
+                  Text(AppLocalizations.of(context)!.logoutTitle,
+                      style: TextStyle(color: Colors.red)),
                 ],
               ),
             ),
@@ -236,14 +246,123 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
 
   Widget _buildWelcomeSection(BuildContext context, ThemeData theme) {
     return BlocBuilder<AuthBloc, AuthState>(
+      bloc: _getAuthBloc(context),
       builder: (context, state) {
-        String userName = 'User';
-        String userType = '';
+        // Loading states: show an inline progress indicator to avoid a
+        // completely blank welcome area while auth status initializes.
+        if (state is AuthInitial || state is AuthLoading) {
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  theme.primaryColor,
+                  theme.primaryColor.withAlpha((0.8 * 255).round())
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Center(child: CircularProgressIndicator.adaptive()),
+          );
+        }
 
+        // Unauthenticated: show a friendly CTA prompting the user to sign in
+        if (state is AuthUnauthenticated) {
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  theme.primaryColor,
+                  theme.primaryColor.withAlpha((0.8 * 255).round())
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: theme.primaryColor.withAlpha((0.3 * 255).round()),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Welcome',
+                  style: GoogleFonts.cairo(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Sign in to see personalized recommendations and bookings.',
+                  style: GoogleFonts.cairo(
+                    fontSize: 14,
+                    color: Colors.white.withAlpha((0.9 * 255).round()),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    ElevatedButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, AppRoutes.signIn),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: theme.primaryColor,
+                      ),
+                      child: Text('Sign In', style: GoogleFonts.cairo()),
+                    ),
+                    const SizedBox(width: 12),
+                    OutlinedButton(
+                      onPressed: () => Navigator.pushNamed(
+                          context, AppRoutes.userTypeSelection),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: BorderSide(
+                            color: Colors.white.withAlpha((0.2 * 255).round())),
+                      ),
+                      child: Text('Create Account', style: GoogleFonts.cairo()),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        }
+
+        // Authenticated: show personalized welcome info.
+        String userName = '';
+        String userType = '';
         if (state is AuthAuthenticated) {
-          userName = state.user.fullName.split(' ').first;
-          userType =
-              state.user.userType == 'client' ? 'Client' : 'Service Provider';
+          // Prefer first name from fullName; fall back to email, then a generic label.
+          final full = state.user.fullName.trim();
+          if (full.isNotEmpty) {
+            userName = full.split(' ').first;
+          } else if (state.user.email.isNotEmpty) {
+            userName = state.user.email.split('@').first;
+          } else {
+            userName = 'User';
+          }
+
+          final ut = state.user.userType.trim().toLowerCase();
+          if (ut == 'client') {
+            userType = 'Client';
+          } else if (ut.isNotEmpty) {
+            userType = 'Service Provider';
+          } else {
+            userType = '';
+          }
         }
 
         return Container(
@@ -251,14 +370,17 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [theme.primaryColor, theme.primaryColor.withOpacity(0.8)],
+              colors: [
+                theme.primaryColor,
+                theme.primaryColor.withAlpha((0.8 * 255).round())
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: theme.primaryColor.withOpacity(0.3),
+                color: theme.primaryColor.withAlpha((0.3 * 255).round()),
                 blurRadius: 8,
                 offset: const Offset(0, 4),
               ),
@@ -277,7 +399,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                           'Welcome back,',
                           style: GoogleFonts.cairo(
                             fontSize: 16,
-                            color: Colors.white.withOpacity(0.9),
+                            color: Colors.white.withAlpha((0.9 * 255).round()),
                           ),
                         ),
                         Text(
@@ -294,7 +416,8 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
+                              color:
+                                  Colors.white.withAlpha((0.2 * 255).round()),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -311,7 +434,8 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                   ),
                   CircleAvatar(
                     radius: 25,
-                    backgroundColor: Colors.white.withOpacity(0.2),
+                    backgroundColor:
+                        Colors.white.withAlpha((0.2 * 255).round()),
                     child: Icon(
                       Icons.person,
                       color: Colors.white,
@@ -325,7 +449,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                 'How can we help you today?',
                 style: GoogleFonts.cairo(
                   fontSize: 14,
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withAlpha((0.9 * 255).round()),
                 ),
               ),
             ],
@@ -399,7 +523,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -418,7 +542,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.1),
+                      color: color.withAlpha((0.1 * 255).round()),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(icon, color: color, size: 20),
@@ -535,7 +659,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -555,7 +679,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withAlpha((0.1 * 255).round()),
                     shape: BoxShape.circle,
                   ),
                   child: Image.asset(
@@ -657,7 +781,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -675,7 +799,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withAlpha((0.1 * 255).round()),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(icon, color: color, size: 20),
@@ -744,7 +868,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.grey.withOpacity(0.1),
+                          color: Colors.grey.withAlpha((0.1 * 255).round()),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -756,7 +880,8 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
                           width: 50,
                           height: 50,
                           decoration: BoxDecoration(
-                            color: theme.primaryColor.withOpacity(0.1),
+                            color: theme.primaryColor
+                                .withAlpha((0.1 * 255).round()),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -918,7 +1043,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
+                color: Colors.grey.withAlpha((0.1 * 255).round()),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -959,7 +1084,7 @@ class _DashboardHomeTabState extends State<DashboardHomeTab> {
   }
 
   Future<void> _onRefresh() async {
-  safeAddEvent<BookingsBloc>(context, GetUserBookingsEvent());
-  safeAddEvent<NotificationsBloc>(context, LoadNotifications());
+    safeAddEvent<BookingsBloc>(context, GetUserBookingsEvent());
+    safeAddEvent<NotificationsBloc>(context, LoadNotifications());
   }
 }

@@ -9,6 +9,7 @@ import '../../domain/entities/user_entity.dart';
 part 'user_model.g.dart';
 
 @JsonSerializable()
+
 /// UserModel
 ///
 /// Business Rules:
@@ -33,6 +34,19 @@ part 'user_model.g.dart';
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
 class UserModel extends UserEntity {
+  /// Concrete data model used for (de)serialization and transport.
+  ///
+  /// Parameters mirror the [UserEntity] fields:
+  /// - [id]: Unique identifier for the user (Firebase UID).
+  /// - [email]: User's email address.
+  /// - [fullName]: User's display name.
+  /// - [phoneNumber]: Optional E.164 formatted phone number.
+  /// - [userType]: Either 'client' or 'provider'/'technician'.
+  /// - [profession]: Optional profession for provider/technician users.
+  /// - [profilePictureUrl]: Optional HTTPS URL for profile image.
+  /// - [token]: Optional auth token (managed by Firebase SDK).
+  /// - [createdAt]: Account creation timestamp.
+  /// - [updatedAt]: Last update timestamp for the profile.
   const UserModel({
     required super.id,
     required super.email,
@@ -46,8 +60,17 @@ class UserModel extends UserEntity {
     required super.updatedAt,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) =>
+      _$UserModelFromJson(json);
 
+  /// toJson
+  ///
+  /// Returns:
+
+  /// Serializes this model to a JSON-compatible map.
+  ///
+  /// Returns a [Map<String, dynamic>] suitable for storage or network
+  /// transmission (compatible with the generated JSON code).
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
 
   factory UserModel.fromEntity(UserEntity entity) {
@@ -65,6 +88,10 @@ class UserModel extends UserEntity {
     );
   }
 
+  /// toEntity
+  ///
+  /// Returns:
+
   UserEntity toEntity() {
     return UserEntity(
       id: id,
@@ -81,6 +108,20 @@ class UserModel extends UserEntity {
   }
 
   @override
+
+  /// copyWith
+  ///
+  /// @param id
+  /// @param email
+  /// @param fullName
+  /// @param phoneNumber
+  /// @param userType
+  /// @param profession
+  /// @param profilePictureUrl
+  /// @param token
+  /// @param createdAt
+  /// @param updatedAt
+  /// Returns:
   UserModel copyWith({
     String? id,
     String? email,

@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -75,15 +73,16 @@ class BookingDetailsScreen extends StatelessWidget {
   /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     // use easy_localization tr() directly
     return BlocProvider(
@@ -142,7 +141,7 @@ class BookingDetailsScreen extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: [
                     theme.primaryColor,
-                    theme.primaryColor.withOpacity(0.8),
+                    theme.primaryColor.withValues(alpha: 0.8),
                   ],
                 ),
               ),
@@ -165,7 +164,7 @@ class BookingDetailsScreen extends StatelessWidget {
           actions: [
             IconButton(
               icon: const Icon(Icons.share, color: Colors.white),
-              onPressed: () {
+              onPressed: () async {
                 // Share booking details via native share sheet
                 final summary = StringBuffer()
                   ..writeln(tr('bookingId', namedArgs: {'id': booking.id}))
@@ -190,7 +189,10 @@ class BookingDetailsScreen extends StatelessWidget {
                       namedArgs: {'url': booking.attachments.first}));
                 }
 
-                Share.share(summary.toString(), subject: tr('bookingDetails'));
+                await SharePlus.instance.share(ShareParams(
+                  text: summary.toString(),
+                  subject: tr('bookingDetails'),
+                ));
               },
             ),
           ],

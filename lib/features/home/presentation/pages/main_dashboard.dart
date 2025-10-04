@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/di/injection_container.dart' as di;
+import '../../../../core/di/injection_container.dart'
+    as di; // Added import for dependency injection
+import '../../../../core/utils/app_routes.dart'; // Added import for AppRoutes
 import '../../../services/presentation/bloc/services_bloc/services_bloc.dart';
 
 import '../../../booking/presentation/bloc/bookings_bloc.dart';
@@ -49,30 +51,32 @@ class _MainDashboardState extends State<MainDashboard> {
   final List<GlobalKey> _tabKeys = List.generate(5, (index) => GlobalKey());
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     _pageController = PageController();
   }
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _pageController.dispose();
     super.dispose();
@@ -95,23 +99,21 @@ class _MainDashboardState extends State<MainDashboard> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AuthBloc>(
-          create: (context) => di.sl<AuthBloc>(),
-        ),
         BlocProvider<ServicesBloc>(
           create: (context) => ServicesBloc(),
         ),
@@ -137,93 +139,105 @@ class _MainDashboardState extends State<MainDashboard> {
           create: (context) => di.sl<ChatListBloc>(),
         ),
       ],
-      child: Scaffold(
-        body: PageView(
-          controller: _pageController,
-          physics: const PageScrollPhysics(),
-          onPageChanged: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
-          children: [
-            Builder(
-              key: _tabKeys[0],
-              builder: (context) => DashboardHomeTab(),
-            ),
-            Builder(
-              key: _tabKeys[1],
-              builder: (context) => DashboardServicesTab(),
-            ),
-            Builder(
-              key: _tabKeys[2],
-              builder: (context) => DashboardBookingsTab(),
-            ),
-            Builder(
-              key: _tabKeys[3],
-              builder: (context) => DashboardChatTab(),
-            ),
-            Builder(
-              key: _tabKeys[4],
-              builder: (context) => DashboardProfileTab(),
-            ),
-          ],
-        ),
-        bottomNavigationBar: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withValues(alpha: 0.15),
-                blurRadius: 12,
-                offset: const Offset(0, -3),
+      child: BlocListener<AuthBloc, AuthState>(
+        // Added BlocListener
+        listener: (context, state) {
+          if (state is AuthUnauthenticated) {
+            // Navigate to the welcome screen and remove all previous routes
+            Navigator.of(context).pushNamedAndRemoveUntil(
+              AppRoutes.welcome,
+              (route) => false,
+            );
+          }
+        },
+        child: Scaffold(
+          body: PageView(
+            controller: _pageController,
+            physics: const PageScrollPhysics(),
+            onPageChanged: (index) {
+              setState(() {
+                _currentIndex = index;
+              });
+            },
+            children: [
+              Builder(
+                key: _tabKeys[0],
+                builder: (context) => DashboardHomeTab(),
+              ),
+              Builder(
+                key: _tabKeys[1],
+                builder: (context) => DashboardServicesTab(),
+              ),
+              Builder(
+                key: _tabKeys[2],
+                builder: (context) => DashboardBookingsTab(),
+              ),
+              Builder(
+                key: _tabKeys[3],
+                builder: (context) => DashboardChatTab(),
+              ),
+              Builder(
+                key: _tabKeys[4],
+                builder: (context) => DashboardProfileTab(),
               ),
             ],
           ),
-          child: SafeArea(
-            child: Container(
-              height: 75,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _buildNavItem(
-                    icon: Icons.home_outlined,
-                    activeIcon: Icons.home,
-                    label: 'Home',
-                    index: 0,
-                    theme: theme,
-                  ),
-                  _buildNavItem(
-                    icon: Icons.build_circle_outlined,
-                    activeIcon: Icons.build_circle,
-                    label: 'Services',
-                    index: 1,
-                    theme: theme,
-                  ),
-                  _buildNavItem(
-                    icon: Icons.calendar_today_outlined,
-                    activeIcon: Icons.calendar_today,
-                    label: 'Bookings',
-                    index: 2,
-                    theme: theme,
-                  ),
-                  _buildNavItem(
-                    icon: Icons.chat_bubble_outline,
-                    activeIcon: Icons.chat_bubble,
-                    label: 'Chat',
-                    index: 3,
-                    theme: theme,
-                  ),
-                  _buildNavItem(
-                    icon: Icons.person_outline,
-                    activeIcon: Icons.person,
-                    label: 'Profile',
-                    index: 4,
-                    theme: theme,
-                  ),
-                ],
+          bottomNavigationBar: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withValues(alpha: 0.15),
+                  blurRadius: 12,
+                  offset: const Offset(0, -3),
+                ),
+              ],
+            ),
+            child: SafeArea(
+              child: Container(
+                height: 75,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _buildNavItem(
+                      icon: Icons.home_outlined,
+                      activeIcon: Icons.home,
+                      label: 'Home',
+                      index: 0,
+                      theme: theme,
+                    ),
+                    _buildNavItem(
+                      icon: Icons.build_circle_outlined,
+                      activeIcon: Icons.build_circle,
+                      label: 'Services',
+                      index: 1,
+                      theme: theme,
+                    ),
+                    _buildNavItem(
+                      icon: Icons.calendar_today_outlined,
+                      activeIcon: Icons.calendar_today,
+                      label: 'Bookings',
+                      index: 2,
+                      theme: theme,
+                    ),
+                    _buildNavItem(
+                      icon: Icons.chat_bubble_outline,
+                      activeIcon: Icons.chat_bubble,
+                      label: 'Chat',
+                      index: 3,
+                      theme: theme,
+                    ),
+                    _buildNavItem(
+                      icon: Icons.person_outline,
+                      activeIcon: Icons.person,
+                      label: 'Profile',
+                      index: 4,
+                      theme: theme,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

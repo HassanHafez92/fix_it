@@ -4,10 +4,11 @@ import '../../domain/entities/payment_method_entity.dart';
 part 'payment_method_model.g.dart';
 
 /// Data model for payment methods that handles JSON serialization/deserialization.
-/// 
+///
 /// This model extends the domain entity and adds JSON serialization capabilities
 /// for API communication and local storage.
 @JsonSerializable()
+
 /// PaymentMethodModel
 ///
 /// Business Rules:
@@ -48,7 +49,8 @@ class PaymentMethodModel extends PaymentMethodEntity {
   });
 
   /// Creates a PaymentMethodModel from JSON data
-  factory PaymentMethodModel.fromJson(Map<String, dynamic> json) => _$PaymentMethodModelFromJson(json);
+  factory PaymentMethodModel.fromJson(Map<String, dynamic> json) =>
+      _$PaymentMethodModelFromJson(json);
 
   /// Converts the model to JSON data
   Map<String, dynamic> toJson() => _$PaymentMethodModelToJson(this);
@@ -153,7 +155,8 @@ class PaymentMethodModel extends PaymentMethodEntity {
 }
 
 /// JSON serialization helper for PaymentMethodType enum
-class PaymentMethodTypeConverter implements JsonConverter<PaymentMethodType, String> {
+class PaymentMethodTypeConverter
+    implements JsonConverter<PaymentMethodType, String> {
   const PaymentMethodTypeConverter();
 
   @override

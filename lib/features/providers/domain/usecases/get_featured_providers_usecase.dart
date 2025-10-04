@@ -19,6 +19,6 @@ class GetFeaturedProvidersUseCase
 
   @override
   Future<Either<Failure, List<ProviderEntity>>> call(NoParams params) async {
-    return await repository.getFeaturedProviders();
+    return repository.getFeaturedProviders();
   }
 }

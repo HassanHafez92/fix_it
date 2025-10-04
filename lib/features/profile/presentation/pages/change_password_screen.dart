@@ -4,7 +4,6 @@ import 'package:fix_it/core/theme/app_theme.dart';
 import 'package:fix_it/features/profile/presentation/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
 
-
 /// ChangePasswordScreen
 ///
 /// Business Rules:
@@ -46,15 +45,16 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   bool _obscureConfirmPassword = true;
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _currentPasswordController.dispose();
     _newPasswordController.dispose();
@@ -63,15 +63,16 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -138,7 +139,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     prefixIcon: const Icon(Icons.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureCurrentPassword ? Icons.visibility : Icons.visibility_off,
+                        _obscureCurrentPassword
+                            ? Icons.visibility
+                            : Icons.visibility_off,
                       ),
                       onPressed: () {
                         setState(() {
@@ -170,7 +173,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     prefixIcon: const Icon(Icons.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureNewPassword ? Icons.visibility : Icons.visibility_off,
+                        _obscureNewPassword
+                            ? Icons.visibility
+                            : Icons.visibility_off,
                       ),
                       onPressed: () {
                         setState(() {
@@ -205,7 +210,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     prefixIcon: const Icon(Icons.lock),
                     suffixIcon: IconButton(
                       icon: Icon(
-                        _obscureConfirmPassword ? Icons.visibility : Icons.visibility_off,
+                        _obscureConfirmPassword
+                            ? Icons.visibility
+                            : Icons.visibility_off,
                       ),
                       onPressed: () {
                         setState(() {
@@ -245,12 +252,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-
                       const SizedBox(height: 8),
-
                       _buildPasswordRequirement('At least 6 characters long'),
-                      _buildPasswordRequirement('Contains both letters and numbers'),
-                      _buildPasswordRequirement('Contains at least one special character'),
+                      _buildPasswordRequirement(
+                          'Contains both letters and numbers'),
+                      _buildPasswordRequirement(
+                          'Contains at least one special character'),
                     ],
                   ),
                 ),

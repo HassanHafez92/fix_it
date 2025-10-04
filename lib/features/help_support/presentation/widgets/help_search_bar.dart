@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fix_it/l10n/app_localizations.dart';
+
 /// HelpSearchBar
 ///
 /// Business rules:
@@ -21,8 +22,6 @@ import 'package:fix_it/l10n/app_localizations.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class HelpSearchBar extends StatelessWidget {
   final TextEditingController controller;
@@ -35,27 +34,28 @@ class HelpSearchBar extends StatelessWidget {
     required this.onChanged,
     required this.onClear,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return TextField(
@@ -76,7 +76,7 @@ class HelpSearchBar extends StatelessWidget {
                 onPressed: onClear,
                 icon: const Icon(
                   Icons.clear,
-                  color:  Color(0xFF718096),
+                  color: Color(0xFF718096),
                 ),
               )
             : null,

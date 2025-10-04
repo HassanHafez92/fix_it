@@ -118,10 +118,12 @@ class PaymentRepositoryImpl implements PaymentRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> deletePaymentMethod(String paymentMethodId) async {
+  Future<Either<Failure, bool>> deletePaymentMethod(
+      String paymentMethodId) async {
     if (await networkInfo.isConnected) {
       try {
-        final result = await remoteDataSource.deletePaymentMethod(paymentMethodId);
+        final result =
+            await remoteDataSource.deletePaymentMethod(paymentMethodId);
 
         if (result) {
           // Refresh the cached payment methods
@@ -139,10 +141,12 @@ class PaymentRepositoryImpl implements PaymentRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> setDefaultPaymentMethod(String paymentMethodId) async {
+  Future<Either<Failure, bool>> setDefaultPaymentMethod(
+      String paymentMethodId) async {
     if (await networkInfo.isConnected) {
       try {
-        final result = await remoteDataSource.setDefaultPaymentMethod(paymentMethodId);
+        final result =
+            await remoteDataSource.setDefaultPaymentMethod(paymentMethodId);
 
         if (result) {
           // Refresh the cached payment methods

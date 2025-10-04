@@ -58,8 +58,10 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
     emit(SearchLoading());
 
     try {
-      final servicesResult = await searchServicesUseCase(SearchServicesParams(query: event.query));
-      final providersResult = await searchProvidersUseCase(SearchProvidersParams(query: event.query));
+      final servicesResult =
+          await searchServicesUseCase(SearchServicesParams(query: event.query));
+      final providersResult = await searchProvidersUseCase(
+          SearchProvidersParams(query: event.query));
 
       servicesResult.fold(
         (failure) => emit(SearchError(failure.message)),
@@ -67,7 +69,8 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
           providersResult.fold(
             (failure) => emit(SearchError(failure.message)),
             (providers) {
-              emit(SearchResultsLoaded(services: services, providers: providers));
+              emit(SearchResultsLoaded(
+                  services: services, providers: providers));
             },
           );
         },

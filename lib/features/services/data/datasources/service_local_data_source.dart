@@ -82,13 +82,15 @@ class ServiceLocalDataSourceImpl implements ServiceLocalDataSource {
 
   @override
   Future<void> cacheServices(List<ServiceModel> services) async {
-    final jsonString = json.encode(services.map((service) => service.toJson()).toList());
+    final jsonString =
+        json.encode(services.map((service) => service.toJson()).toList());
     await sharedPreferences.setString(_servicesKey, jsonString);
   }
 
   @override
   Future<ServiceModel?> getCachedServiceDetails(String serviceId) async {
-    final jsonString = sharedPreferences.getString('$_serviceDetailsKey$serviceId');
+    final jsonString =
+        sharedPreferences.getString('$_serviceDetailsKey$serviceId');
     if (jsonString != null) {
       return ServiceModel.fromJson(json.decode(jsonString));
     }
@@ -98,7 +100,8 @@ class ServiceLocalDataSourceImpl implements ServiceLocalDataSource {
   @override
   Future<void> cacheServiceDetails(ServiceModel service) async {
     final jsonString = json.encode(service.toJson());
-    await sharedPreferences.setString('$_serviceDetailsKey${service.id}', jsonString);
+    await sharedPreferences.setString(
+        '$_serviceDetailsKey${service.id}', jsonString);
   }
 
   @override
@@ -113,7 +116,8 @@ class ServiceLocalDataSourceImpl implements ServiceLocalDataSource {
 
   @override
   Future<void> cacheCategories(List<CategoryModel> categories) async {
-    final jsonString = json.encode(categories.map((category) => category.toJson()).toList());
+    final jsonString =
+        json.encode(categories.map((category) => category.toJson()).toList());
     await sharedPreferences.setString(_categoriesKey, jsonString);
   }
 
@@ -121,8 +125,8 @@ class ServiceLocalDataSourceImpl implements ServiceLocalDataSource {
   Future<void> clearCache() async {
     final keys = sharedPreferences.getKeys();
     for (final key in keys) {
-      if (key.startsWith(_servicesKey) || 
-          key.startsWith(_serviceDetailsKey) || 
+      if (key.startsWith(_servicesKey) ||
+          key.startsWith(_serviceDetailsKey) ||
           key.startsWith(_categoriesKey)) {
         await sharedPreferences.remove(key);
       }

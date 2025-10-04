@@ -5,6 +5,7 @@ import 'package:fix_it/l10n/app_localizations.dart';
 
 import '../../domain/entities/notification_entity.dart';
 import 'notification_helper.dart';
+
 /// NotificationCard
 ///
 /// Business rules:
@@ -25,8 +26,6 @@ import 'notification_helper.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class NotificationCard extends StatelessWidget {
   final NotificationEntity notification;
@@ -39,27 +38,28 @@ class NotificationCard extends StatelessWidget {
     required this.onTap,
     this.onDelete,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 

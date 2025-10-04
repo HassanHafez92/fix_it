@@ -4,6 +4,7 @@
 /// - Add the main business rules or invariants enforced by this class.
 
 import 'package:fix_it/l10n/app_localizations.dart';
+
 /// LocalizationService
 ///
 /// Business rules:
@@ -14,7 +15,6 @@ import 'package:fix_it/l10n/app_localizations.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class LocalizationService {
   static final LocalizationService _instance = LocalizationService._internal();

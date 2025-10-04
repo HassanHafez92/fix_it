@@ -64,7 +64,8 @@ class AppSettingsRepositoryImpl implements AppSettingsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> updateAppSettings(AppSettingsEntity settings) async {
+  Future<Either<Failure, void>> updateAppSettings(
+      AppSettingsEntity settings) async {
     if (await networkInfo.isConnected) {
       try {
         await remoteDataSource.updateAppSettings(settings);
@@ -89,7 +90,7 @@ class AppSettingsRepositoryImpl implements AppSettingsRepository {
   Future<Either<Failure, void>> resetToDefaults() async {
     // Create default settings
     const defaultSettings = AppSettingsEntity();
-    
+
     // Update settings using the existing method
     return updateAppSettings(defaultSettings);
   }

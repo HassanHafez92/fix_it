@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
 /// SettingsSelectionItem
 ///
 /// Business Rules:
@@ -42,15 +41,16 @@ class SettingsSelectionItem extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -74,9 +74,7 @@ class SettingsSelectionItem extends StatelessWidget {
                 size: 20,
               ),
             ),
-
             const SizedBox(width: 16),
-
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +98,6 @@ class SettingsSelectionItem extends StatelessWidget {
                 ],
               ),
             ),
-
             Icon(
               Icons.arrow_forward_ios,
               size: 16,

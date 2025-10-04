@@ -1,9 +1,8 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/l10n/app_localizations.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../bloc/user_profile_bloc.dart';
 import '../bloc/user_profile_event.dart';
 import '../bloc/user_profile_state.dart';
@@ -11,6 +10,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
 
 import '../../domain/entities/user_profile_entity.dart';
+
 /// ProfileHeader
 ///
 /// Business rules:
@@ -31,8 +31,6 @@ import '../../domain/entities/user_profile_entity.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class ProfileHeader extends StatelessWidget {
   final UserProfileEntity profile;
@@ -41,30 +39,46 @@ class ProfileHeader extends StatelessWidget {
     super.key,
     required this.profile,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+
+    // Prefer authenticated user information when available. Some screens
+    // still pass a profile entity from the backend; however the app-level
+    // authenticated user (AuthBloc) is the source of truth for the
+    // currently signed-in user's display fields (name, email, photo).
+    // We'll read the AuthBloc state here and use its values when present,
+    // falling back to the provided `profile` entity.
+    AuthState? authState;
+    try {
+      // Use context.read to avoid creating an extra subscription in this
+      // stateless widget. We only want the current snapshot.
+      authState = context.read<AuthBloc>().state;
+    } catch (_) {
+      authState = null;
+    }
 
     return Container(
       width: double.infinity,
@@ -74,7 +88,7 @@ class ProfileHeader extends StatelessWidget {
           end: Alignment.bottomCenter,
           colors: [
             theme.primaryColor,
-            theme.primaryColor.withOpacity(0.8),
+            theme.primaryColor.withAlpha((0.8 * 255).round()),
           ],
         ),
       ),
@@ -112,28 +126,26 @@ class ProfileHeader extends StatelessWidget {
                               ),
                             ),
                             child: ClipOval(
-                              child: profile.profilePictureUrl != null
-                                  ? CachedNetworkImage(
-                                      imageUrl: Uri.encodeFull(
-                                          profile.profilePictureUrl!),
-                                      fit: BoxFit.cover,
-                                      placeholder: (context, url) => Container(
-                                        color: Colors.grey[300],
-                                        child: const Center(
-                                          child: CircularProgressIndicator(),
-                                        ),
+                              child: (() {
+                                // prefer auth user's photo if available
+                                String? photoUrl;
+                                if (authState is AuthAuthenticated) {
+                                  photoUrl = authState.user.profilePictureUrl;
+                                }
+                                photoUrl ??= profile.profilePictureUrl;
+
+                                if (photoUrl != null && photoUrl.isNotEmpty) {
+                                  return CachedNetworkImage(
+                                    imageUrl: Uri.encodeFull(photoUrl),
+                                    fit: BoxFit.cover,
+                                    placeholder: (context, url) => Container(
+                                      color: Colors.grey[300],
+                                      child: const Center(
+                                        child: CircularProgressIndicator(),
                                       ),
-                                      errorWidget: (context, url, error) =>
-                                          Container(
-                                        color: Colors.grey[300],
-                                        child: Icon(
-                                          Icons.person,
-                                          size: 50,
-                                          color: Colors.grey[600],
-                                        ),
-                                      ),
-                                    )
-                                  : Container(
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Container(
                                       color: Colors.grey[300],
                                       child: Icon(
                                         Icons.person,
@@ -141,6 +153,18 @@ class ProfileHeader extends StatelessWidget {
                                         color: Colors.grey[600],
                                       ),
                                     ),
+                                  );
+                                }
+
+                                return Container(
+                                  color: Colors.grey[300],
+                                  child: Icon(
+                                    Icons.person,
+                                    size: 50,
+                                    color: Colors.grey[600],
+                                  ),
+                                );
+                              }()),
                             ),
                           ),
                           if (uploading)
@@ -215,7 +239,7 @@ class ProfileHeader extends StatelessWidget {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: Colors.black.withAlpha((0.1 * 255).round()),
                             blurRadius: 4,
                             offset: const Offset(0, 2),
                           ),
@@ -249,7 +273,7 @@ class ProfileHeader extends StatelessWidget {
               profile.email,
               style: GoogleFonts.cairo(
                 fontSize: 16,
-                color: Colors.white.withOpacity(0.9),
+                color: Colors.white.withAlpha((0.9 * 255).round()),
               ),
               textAlign: TextAlign.center,
             ),
@@ -260,7 +284,7 @@ class ProfileHeader extends StatelessWidget {
                 profile.phoneNumber!,
                 style: GoogleFonts.cairo(
                   fontSize: 14,
-                  color: Colors.white.withOpacity(0.8),
+                  color: Colors.white.withAlpha((0.8 * 255).round()),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -274,14 +298,14 @@ class ProfileHeader extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withAlpha((0.1 * 255).round()),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   profile.bio!,
                   style: GoogleFonts.cairo(
                     fontSize: 14,
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withAlpha((0.9 * 255).round()),
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 2,
@@ -380,27 +404,28 @@ class _StatItem extends StatelessWidget {
     required this.label,
     required this.value,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Column(
       children: [
@@ -422,7 +447,7 @@ class _StatItem extends StatelessWidget {
           label,
           style: GoogleFonts.cairo(
             fontSize: 12,
-            color: Colors.white.withOpacity(0.8),
+            color: Colors.white.withAlpha((0.8 * 255).round()),
           ),
         ),
       ],

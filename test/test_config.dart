@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 /// Configuration class for test settings
@@ -49,6 +48,7 @@ class TestConfig {
 
   // Helper method to check if a directory is a priority for testing
   static bool isPriorityTestDirectory(String directoryPath) {
-    return priorityTestDirectories.any((priority) => directoryPath.contains(priority));
+    return priorityTestDirectories
+        .any((priority) => directoryPath.contains(priority));
   }
 }

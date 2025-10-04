@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:fix_it/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -40,15 +38,16 @@ class WelcomeScreen extends StatelessWidget {
   /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     // ignore: avoid_print
     print('WelcomeScreen: build start');
@@ -81,150 +80,159 @@ class WelcomeScreen extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [
               theme.primaryColor,
-              theme.primaryColor.withOpacity(0.8),
+              theme.primaryColor.withAlpha((0.8 * 255).round()),
             ],
           ),
         ),
         child: SafeArea(
           child: SingleChildScrollView(
             child: ConstrainedBox(
+              // Provide a finite maxHeight (viewport height minus safe area)
+              // so that children using flex (Spacer / Flexible) can
+              // compute remaining space. Without a finite max height,
+              // a Column with flex children inside a scrollable throws
+              // an unbounded-height assertion.
               constraints: BoxConstraints(
                 minHeight: MediaQuery.of(context).size.height -
                     MediaQuery.of(context).padding.top -
                     MediaQuery.of(context).padding.bottom,
+                maxHeight: MediaQuery.of(context).size.height -
+                    MediaQuery.of(context).padding.top -
+                    MediaQuery.of(context).padding.bottom,
               ),
-              child: IntrinsicHeight(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 40),
+              // IntrinsicHeight was removed here
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 40),
 
-                      // Logo and App Name
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 20,
-                              offset: const Offset(0, 10),
-                            ),
-                          ],
-                        ),
-                        child: Icon(
-                          Icons.build_rounded,
-                          size: 60,
-                          color: theme.primaryColor,
-                        ),
-                      ),
-
-                      const SizedBox(height: 24),
-
-                      Text(
-                        AppConstants.appName,
-                        style: GoogleFonts.cairo(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-
-                      const SizedBox(height: 16),
-
-                      Text(
-                        l10n.welcomeSlogan,
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.cairo(
-                          fontSize: 16,
-                          color: Colors.white.withOpacity(0.9),
-                          height: 1.5,
-                        ),
-                      ),
-
-                      const Spacer(),
-
-                      // Buttons
-                      Column(
-                        children: [
-                          CustomButton(
-                            text: l10n.createNewAccount,
-                            onPressed: () {
-                              Navigator.pushNamed(
-                                  context, AppRoutes.userTypeSelection);
-                            },
-                            backgroundColor: Colors.white,
-                            textColor: theme.primaryColor,
-                          ),
-                          const SizedBox(height: 16),
-                          CustomButton(
-                            text: l10n.signIn,
-                            onPressed: () {
-                              Navigator.pushNamed(context, AppRoutes.signIn);
-                            },
-                            backgroundColor: Colors.transparent,
-                            textColor: Colors.white,
-                            borderColor: Colors.white,
+                    // Logo and App Name
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withAlpha((0.1 * 255).round()),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
                           ),
                         ],
                       ),
-
-                      const SizedBox(height: 32),
-
-                      // Terms and Privacy
-                      Flexible(
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          children: [
-                            Text(
-                              l10n.byContinuingYouAgree,
-                              style: GoogleFonts.cairo(
-                                fontSize: 12,
-                                color: Colors.white.withOpacity(0.8),
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                // Navigate to terms
-                              },
-                              child: Text(
-                                l10n.termsOfService,
-                                style: GoogleFonts.cairo(
-                                  fontSize: 12,
-                                  color: Colors.white,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              l10n.and,
-                              style: GoogleFonts.cairo(
-                                fontSize: 12,
-                                color: Colors.white.withOpacity(0.8),
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                // Navigate to privacy policy
-                              },
-                              child: Text(
-                                l10n.privacyPolicy,
-                                style: GoogleFonts.cairo(
-                                  fontSize: 12,
-                                  color: Colors.white,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                      child: Icon(
+                        Icons.build_rounded,
+                        size: 60,
+                        color: theme.primaryColor,
                       ),
+                    ),
 
-                      const SizedBox(height: 24),
-                    ],
-                  ),
+                    const SizedBox(height: 24),
+
+                    Text(
+                      AppConstants.appName,
+                      style: GoogleFonts.cairo(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Text(
+                      l10n.welcomeSlogan,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.cairo(
+                        fontSize: 16,
+                        color: Colors.white.withAlpha((0.9 * 255).round()),
+                        height: 1.5,
+                      ),
+                    ),
+
+                    const Spacer(),
+
+                    // Buttons
+                    Column(
+                      children: [
+                        CustomButton(
+                          text: l10n.createNewAccount,
+                          onPressed: () {
+                            Navigator.pushNamed(
+                                context, AppRoutes.userTypeSelection);
+                          },
+                          backgroundColor: Colors.white,
+                          textColor: theme.primaryColor,
+                        ),
+                        const SizedBox(height: 16),
+                        CustomButton(
+                          text: l10n.signIn,
+                          onPressed: () {
+                            Navigator.pushNamed(context, AppRoutes.signIn);
+                          },
+                          backgroundColor: Colors.transparent,
+                          textColor: Colors.white,
+                          borderColor: Colors.white,
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Terms and Privacy
+                    Flexible(
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        children: [
+                          Text(
+                            l10n.byContinuingYouAgree,
+                            style: GoogleFonts.cairo(
+                              fontSize: 12,
+                              color:
+                                  Colors.white.withAlpha((0.8 * 255).round()),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              // Navigate to terms
+                            },
+                            child: Text(
+                              l10n.termsOfService,
+                              style: GoogleFonts.cairo(
+                                fontSize: 12,
+                                color: Colors.white,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            l10n.and,
+                            style: GoogleFonts.cairo(
+                              fontSize: 12,
+                              color:
+                                  Colors.white.withAlpha((0.8 * 255).round()),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              // Navigate to privacy policy
+                            },
+                            child: Text(
+                              l10n.privacyPolicy,
+                              style: GoogleFonts.cairo(
+                                fontSize: 12,
+                                color: Colors.white,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+                  ],
                 ),
               ),
             ),

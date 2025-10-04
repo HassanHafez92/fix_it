@@ -33,6 +33,6 @@ class MarkNotificationAsReadUseCase implements UseCase<void, String> {
 
   @override
   Future<Either<Failure, void>> call(String notificationId) async {
-    return await repository.markAsRead(notificationId);
+    return repository.markAsRead(notificationId);
   }
 }

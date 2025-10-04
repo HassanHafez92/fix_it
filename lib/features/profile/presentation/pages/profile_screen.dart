@@ -11,6 +11,7 @@ import '../bloc/user_profile_bloc/user_profile_bloc.dart';
 import '../widgets/profile_header.dart';
 import '../../domain/entities/user_profile_entity.dart';
 import '../widgets/profile_menu_item.dart';
+
 /// ProfileScreen
 ///
 /// Business rules:
@@ -31,32 +32,31 @@ import '../widgets/profile_menu_item.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 

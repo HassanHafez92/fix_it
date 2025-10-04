@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -42,15 +40,16 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
   }
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Do not access InheritedWidgets/Providers here. Dispatch bloc events
@@ -62,22 +61,23 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
     super.didChangeDependencies();
     if (!_didInit) {
       _didInit = true;
-  // Providers are available now; dispatch initial load events.
-  safeAddEvent<UserProfileBloc>(context, LoadUserProfileEvent());
-  safeAddEvent<SettingsBloc>(context, LoadSettingsEvent());
+      // Providers are available now; dispatch initial load events.
+      safeAddEvent<UserProfileBloc>(context, LoadUserProfileEvent());
+      safeAddEvent<SettingsBloc>(context, LoadSettingsEvent());
     }
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -116,7 +116,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
       backgroundColor: Colors.white,
       elevation: 0,
       title: Text(
-        AppLocalizations.of(context)!.profileTitle,
+        AppLocalizations.of(context)?.profileTitle ?? 'Profile',
         style: GoogleFonts.cairo(
           color: theme.primaryColor,
           fontWeight: FontWeight.bold,
@@ -174,7 +174,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                 children: [
                   const Icon(Icons.settings),
                   const SizedBox(width: 8),
-                  Text(AppLocalizations.of(context)!.settings),
+                  Text(AppLocalizations.of(context)?.settings ?? 'Settings'),
                 ],
               ),
             ),
@@ -184,7 +184,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                 children: [
                   const Icon(Icons.help),
                   const SizedBox(width: 8),
-                  Text(AppLocalizations.of(context)!.helpSupport),
+                  Text(AppLocalizations.of(context)?.helpSupport ??
+                      'Help & Support'),
                 ],
               ),
             ),
@@ -194,7 +195,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                 children: [
                   const Icon(Icons.logout, color: Colors.red),
                   const SizedBox(width: 8),
-                  Text(AppLocalizations.of(context)!.logoutTitle, style: const TextStyle(color: Colors.red)),
+                  Text(AppLocalizations.of(context)?.logoutTitle ?? 'Logout',
+                      style: const TextStyle(color: Colors.red)),
                 ],
               ),
             ),
@@ -217,7 +219,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withAlpha((0.1 * 255).round()),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -234,7 +236,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withAlpha((0.1 * 255).round()),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -268,7 +270,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
+                  color: Colors.grey.withAlpha((0.1 * 255).round()),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -280,7 +282,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                   children: [
                     CircleAvatar(
                       radius: 50,
-                      backgroundColor: theme.primaryColor.withOpacity(0.1),
+                      backgroundColor:
+                          theme.primaryColor.withAlpha((0.1 * 255).round()),
                       child: Text(
                         userName.isNotEmpty ? userName[0].toUpperCase() : 'U',
                         style: GoogleFonts.cairo(
@@ -324,7 +327,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                     decoration: BoxDecoration(
-                      color: theme.primaryColor.withOpacity(0.1),
+                      color: theme.primaryColor.withAlpha((0.1 * 255).round()),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -376,8 +379,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
           );
         }
 
-  // Fallback to auth bloc if user profile bloc hasn't emitted anything yet
-  return BlocBuilder<AuthBloc, AuthState>(
+        // Fallback to auth bloc if user profile bloc hasn't emitted anything yet
+        return BlocBuilder<AuthBloc, AuthState>(
           builder: (context, authState) {
             String userName = 'User';
             // Note: email/phone shown below if available from profile state
@@ -398,7 +401,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
+                    color: Colors.grey.withAlpha((0.1 * 255).round()),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -410,7 +413,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                     children: [
                       CircleAvatar(
                         radius: 50,
-                        backgroundColor: theme.primaryColor.withOpacity(0.1),
+                        backgroundColor:
+                            theme.primaryColor.withAlpha((0.1 * 255).round()),
                         child: Text(
                           userName.isNotEmpty ? userName[0].toUpperCase() : 'U',
                           style: GoogleFonts.cairo(
@@ -454,7 +458,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 4),
                       decoration: BoxDecoration(
-                        color: theme.primaryColor.withOpacity(0.1),
+                        color:
+                            theme.primaryColor.withAlpha((0.1 * 255).round()),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -520,7 +525,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -607,7 +612,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
 
   Widget _buildPreferencesSection(BuildContext context, ThemeData theme) {
     return _buildSection(
-      title: AppLocalizations.of(context)!.preferences,
+      title: AppLocalizations.of(context)?.preferences ?? 'Preferences',
       children: [
         _buildMenuItem(
           icon: Icons.notifications,
@@ -621,14 +626,12 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
             onChanged: (value) {
               // Handle notification toggle
             },
-            activeColor: theme.primaryColor,
+            activeThumbColor: theme.primaryColor,
           ),
         ),
-        
-
         _buildMenuItem(
           icon: Icons.settings,
-          title: AppLocalizations.of(context)!.settings,
+          title: AppLocalizations.of(context)?.settings ?? 'Settings',
           subtitle: 'Manage app settings',
           onTap: () {
             Navigator.pushNamed(context, AppRoutes.settings);
@@ -654,7 +657,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
                 // Update ThemeCubit which is registered in DI and provided at app root
                 context.read<ThemeCubit>().toggle(value);
               },
-              activeColor: theme.primaryColor,
+              activeThumbColor: theme.primaryColor,
             );
           }),
         ),
@@ -664,7 +667,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
 
   Widget _buildSupportSection(BuildContext context, ThemeData theme) {
     return _buildSection(
-      title: AppLocalizations.of(context)!.helpSupport,
+      title: AppLocalizations.of(context)?.helpSupport ?? 'Help & Support',
       children: [
         _buildMenuItem(
           icon: Icons.help,
@@ -696,11 +699,11 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
 
   Widget _buildAppSection(BuildContext context, ThemeData theme) {
     return _buildSection(
-      title: AppLocalizations.of(context)!.appTitle,
+      title: AppLocalizations.of(context)?.appTitle ?? 'App Information',
       children: [
         _buildMenuItem(
           icon: Icons.info,
-          title: AppLocalizations.of(context)!.about,
+          title: AppLocalizations.of(context)?.about ?? 'About',
           subtitle: 'Learn more about Fix It',
           onTap: () {
             Navigator.pushNamed(context, AppRoutes.about);
@@ -708,7 +711,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
         ),
         _buildMenuItem(
           icon: Icons.privacy_tip,
-          title: AppLocalizations.of(context)!.privacyPolicy,
+          title:
+              AppLocalizations.of(context)?.privacyPolicy ?? 'Privacy Policy',
           subtitle: 'Read our privacy policy',
           onTap: () {
             Navigator.pushNamed(context, AppRoutes.privacyPolicy);
@@ -716,7 +720,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
         ),
         _buildMenuItem(
           icon: Icons.description,
-          title: AppLocalizations.of(context)!.termsOfService,
+          title: AppLocalizations.of(context)?.termsOfService ??
+              'Terms of Service',
           subtitle: 'Read our terms of service',
           onTap: () {
             Navigator.pushNamed(context, AppRoutes.termsOfService);
@@ -758,7 +763,7 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
+                color: Colors.grey.withAlpha((0.1 * 255).round()),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -792,7 +797,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: (iconColor ?? Colors.grey[600])!.withOpacity(0.1),
+                  color: (iconColor ?? Colors.grey[600])!
+                      .withAlpha((0.1 * 255).round()),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
@@ -834,8 +840,8 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
 
   Future<void> _onRefresh() async {
     // Refresh user profile and settings
-  safeAddEvent<UserProfileBloc>(context, LoadUserProfileEvent());
-  safeAddEvent<SettingsBloc>(context, LoadSettingsEvent());
+    safeAddEvent<UserProfileBloc>(context, LoadUserProfileEvent());
+    safeAddEvent<SettingsBloc>(context, LoadSettingsEvent());
   }
 
   void _showLogoutDialog(BuildContext context) {
@@ -856,19 +862,18 @@ class _DashboardProfileTabState extends State<DashboardProfileTab> {
             onPressed: () => Navigator.pop(context),
             child: const Text('Cancel'),
           ),
-              TextButton(
+          TextButton(
             onPressed: () {
               Navigator.pop(dialogContext);
               safeAddEvent<AuthBloc>(parentContext, SignOutEvent());
             },
-            child: Text(AppLocalizations.of(context)!.logoutTitle, style: const TextStyle(color: Colors.red)),
+            child: Text(AppLocalizations.of(context)?.logoutTitle ?? 'Logout',
+                style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),
     );
   }
-
-  
 
   void _showRateAppDialog(BuildContext context) {
     showDialog(

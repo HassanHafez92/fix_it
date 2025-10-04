@@ -34,7 +34,8 @@ part 'client_sign_up_event.dart';
 class ClientSignUpBloc extends Bloc<ClientSignUpEvent, ClientSignUpState> {
   final ClientSignUpUseCase clientSignUpUseCase;
 
-  ClientSignUpBloc({required this.clientSignUpUseCase}) : super(ClientSignUpInitial()) {
+  ClientSignUpBloc({required this.clientSignUpUseCase})
+      : super(ClientSignUpInitial()) {
     on<ClientSignUpSubmitted>(_onClientSignUpSubmitted);
   }
 

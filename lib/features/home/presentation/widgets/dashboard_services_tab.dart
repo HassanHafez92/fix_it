@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use, use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
@@ -45,27 +43,33 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
 
   @visibleForTesting
   Future<void> testApplyFilters() async {
-    final prefs = await SharedPreferences.getInstance();
+    // Capture the bloc instance before any async gaps to avoid using
+    // the BuildContext after await (prevents `use_build_context_synchronously`).
+    final servicesBloc = _getServicesBloc(context);
     final selectedKeys = _filterSelections.entries
         .where((e) => e.value)
         .map((e) => e.key)
         .toList();
+    final prefs = await SharedPreferences.getInstance();
     await prefs.setString('service_filters', selectedKeys.join(','));
-  safeAddEvent<ServicesBloc>(context, ApplyServiceFiltersEvent(
-    category: _selectedCategory == 'All' ? null : _selectedCategory,
-    filters: _filterSelections));
+    // Dispatch directly on the captured bloc instance.
+    servicesBloc.add(ApplyServiceFiltersEvent(
+      category: _selectedCategory == 'All' ? null : _selectedCategory,
+      filters: _filterSelections,
+    ));
   }
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load services (services bloc also derives categories from services)
@@ -94,30 +98,32 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
   }
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _searchController.dispose();
     super.dispose();
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -230,9 +236,10 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       decoration: BoxDecoration(
-        color: theme.primaryColor.withOpacity(0.1),
+        color: theme.primaryColor.withAlpha((0.1 * 255).round()),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: theme.primaryColor.withOpacity(0.3)),
+        border: Border.all(
+            color: theme.primaryColor.withAlpha((0.3 * 255).round())),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -450,7 +457,8 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.blue.withOpacity(0.1),
+                                  color: Colors.blue
+                                      .withAlpha((0.1 * 255).round()),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
@@ -494,10 +502,12 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
 
   void _filterServicesByCategory(String category) {
     if (category == 'All') {
-      safeAddEvent<ServicesBloc>(context, FilterServicesByCategoryEvent(category: null));
+      safeAddEvent<ServicesBloc>(
+          context, FilterServicesByCategoryEvent(category: null));
     } else {
       // Dispatch filter event to the bloc which will update filteredServices
-      safeAddEvent<ServicesBloc>(context, FilterServicesByCategoryEvent(category: category));
+      safeAddEvent<ServicesBloc>(
+          context, FilterServicesByCategoryEvent(category: category));
       setState(() {
         _selectedCategory = category;
       });
@@ -591,15 +601,15 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
                       // Persist cleared filters
                       SharedPreferences.getInstance()
                           .then((prefs) => prefs.remove('service_filters'));
-            // Re-apply filters (none)
-            safeAddEvent<ServicesBloc>(
-            context,
-            ApplyServiceFiltersEvent(
-              category: _selectedCategory == 'All'
-                ? null
-                : _selectedCategory,
-              filters: _filterSelections),
-            );
+                      // Re-apply filters (none)
+                      safeAddEvent<ServicesBloc>(
+                        context,
+                        ApplyServiceFiltersEvent(
+                            category: _selectedCategory == 'All'
+                                ? null
+                                : _selectedCategory,
+                            filters: _filterSelections),
+                      );
                       Navigator.pop(context);
                     },
                     child: const Text('Clear Filters'),
@@ -618,15 +628,15 @@ class _DashboardServicesTabState extends State<DashboardServicesTab> {
                       SharedPreferences.getInstance().then((prefs) =>
                           prefs.setString(
                               'service_filters', selectedKeys.join(',')));
-            // Dispatch apply filters event
-            safeAddEvent<ServicesBloc>(
-            context,
-            ApplyServiceFiltersEvent(
-              category: _selectedCategory == 'All'
-                ? null
-                : _selectedCategory,
-              filters: _filterSelections),
-            );
+                      // Dispatch apply filters event
+                      safeAddEvent<ServicesBloc>(
+                        context,
+                        ApplyServiceFiltersEvent(
+                            category: _selectedCategory == 'All'
+                                ? null
+                                : _selectedCategory,
+                            filters: _filterSelections),
+                      );
                       Navigator.pop(context);
                     },
                     child: const Text('Apply Filters'),

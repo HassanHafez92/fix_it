@@ -21,7 +21,7 @@ class GetProviderDetailsUseCase
   @override
   Future<Either<Failure, ProviderEntity>> call(
       GetProviderDetailsParams params) async {
-    return await repository.getProviderDetails(params.providerId);
+    return repository.getProviderDetails(params.providerId);
   }
 }
 

@@ -23,12 +23,14 @@ part of 'auth_bloc_fixed.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// AuthEvent
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class AuthEvent extends Equatable {
+abstract
+
+    /// AuthEvent
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class AuthEvent extends Equatable {
   const AuthEvent();
 
   @override

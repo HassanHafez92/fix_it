@@ -48,8 +48,10 @@ class AboutBloc extends Bloc<AboutEvent, AboutState> {
       // For now, we'll just simulate a successful response with mock data
       emit(const AboutLoaded(
         appVersion: '1.0.0',
-        appDescription: 'Fix It is your one-stop solution for all home repair and maintenance needs. We connect you with skilled technicians who can fix anything from a leaky faucet to a broken appliance.',
-        mission: 'To make home repairs and maintenance easy, accessible, and affordable for everyone by connecting customers with qualified service providers.',
+        appDescription:
+            'Fix It is your one-stop solution for all home repair and maintenance needs. We connect you with skilled technicians who can fix anything from a leaky faucet to a broken appliance.',
+        mission:
+            'To make home repairs and maintenance easy, accessible, and affordable for everyone by connecting customers with qualified service providers.',
         teamMembers: [
           TeamMember(name: 'John Doe', role: 'CEO & Founder'),
           TeamMember(name: 'Jane Smith', role: 'CTO'),

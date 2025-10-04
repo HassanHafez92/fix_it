@@ -25,15 +25,16 @@ class BookingSummaryStep extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return BlocBuilder<BookingBloc, BookingState>(
       builder: (context, state) {
@@ -42,7 +43,8 @@ class BookingSummaryStep extends StatelessWidget {
         } else if (state is BookingLoading) {
           return const Center(child: CircularProgressIndicator());
         }
-        return Center(child: Text('Please select a payment method first'));
+        return const Center(
+            child: Text('Please select a payment method first'));
       },
     );
   }
@@ -60,9 +62,9 @@ class BookingSummaryStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              const Text(
                 'Booking Summary',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -95,9 +97,9 @@ class BookingSummaryStep extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           'Service',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),

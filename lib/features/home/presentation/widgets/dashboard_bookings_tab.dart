@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/core/utils/bloc_utils.dart';
@@ -81,15 +79,16 @@ class _DashboardBookingsTabState extends State<DashboardBookingsTab> {
   }
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load user bookings after first frame to ensure providers are available.
@@ -106,15 +105,16 @@ class _DashboardBookingsTabState extends State<DashboardBookingsTab> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -139,7 +139,7 @@ class _DashboardBookingsTabState extends State<DashboardBookingsTab> {
         },
         icon: const Icon(Icons.add),
         label: Text(
-          AppLocalizations.of(context)!.bookService,
+          AppLocalizations.of(context)?.bookService ?? 'Book Service',
           style: GoogleFonts.cairo(fontWeight: FontWeight.w600),
         ),
         backgroundColor: theme.primaryColor,
@@ -152,7 +152,7 @@ class _DashboardBookingsTabState extends State<DashboardBookingsTab> {
       backgroundColor: Colors.white,
       elevation: 0,
       title: Text(
-        AppLocalizations.of(context)!.myBookings,
+        AppLocalizations.of(context)?.myBookings ?? 'My Bookings',
         style: GoogleFonts.cairo(
           color: theme.primaryColor,
           fontWeight: FontWeight.bold,
@@ -751,15 +751,16 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
   late DateTime _selectedDate;
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     _currentMonth = DateTime.now();
@@ -767,15 +768,16 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Column(
       children: [
@@ -833,7 +835,7 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.blue.withOpacity(0.1),
+        color: Colors.blue.withAlpha((0.1 * 255).round()),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -883,7 +885,7 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha((0.05 * 255).round()),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -941,9 +943,10 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
                         color: isSelected
                             ? Colors.blue
                             : isToday
-                                ? Colors.blue.withOpacity(0.2)
+                                ? Colors.blue.withAlpha((0.2 * 255).round())
                                 : hasBookings
-                                    ? Colors.orange.withOpacity(0.3)
+                                    ? Colors.orange
+                                        .withAlpha((0.3 * 255).round())
                                     : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                         border: isToday && !isSelected
@@ -1002,7 +1005,7 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withAlpha((0.05 * 255).round()),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -1035,7 +1038,7 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
               padding: const EdgeInsets.all(20),
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.1),
+                color: Colors.grey.withAlpha((0.1 * 255).round()),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
@@ -1099,7 +1102,7 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         border: Border(left: BorderSide(color: statusColor, width: 4)),
-        color: statusColor.withOpacity(0.05),
+        color: statusColor.withAlpha((0.05 * 255).round()),
         borderRadius: const BorderRadius.only(
           topRight: Radius.circular(8),
           bottomRight: Radius.circular(8),
@@ -1141,7 +1144,7 @@ class _BookingCalendarViewState extends State<BookingCalendarView> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: statusColor.withOpacity(0.2),
+              color: statusColor.withAlpha((0.1 * 255).round()),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
@@ -1270,15 +1273,16 @@ class _RescheduleBookingDialogState extends State<RescheduleBookingDialog> {
   ];
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
       initialChildSize: 0.8,
@@ -1348,9 +1352,9 @@ class _RescheduleBookingDialogState extends State<RescheduleBookingDialog> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.blue.withOpacity(0.05),
+        color: Colors.blue.withAlpha((0.05 * 255).round()),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.blue.withOpacity(0.2)),
+        border: Border.all(color: Colors.blue.withAlpha((0.2 * 255).round())),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1429,9 +1433,9 @@ class _RescheduleBookingDialogState extends State<RescheduleBookingDialog> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.green.withOpacity(0.05),
+        color: Colors.green.withAlpha((0.1 * 255).round()),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.green.withOpacity(0.2)),
+        border: Border.all(color: Colors.green.withAlpha((0.1 * 255).round())),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

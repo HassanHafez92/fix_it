@@ -117,7 +117,8 @@ class ProviderDetailsLoaded extends ProviderDetailsState {
   });
 
   @override
-  List<Object?> get props => [provider, reviews, isLoadingReviews, reviewsError];
+  List<Object?> get props =>
+      [provider, reviews, isLoadingReviews, reviewsError];
 }
 
 /// ProviderDetailsError

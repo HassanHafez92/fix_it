@@ -34,6 +34,6 @@ class SearchChatListUseCase implements UseCase<List<ChatEntity>, String> {
 
   @override
   Future<Either<Failure, List<ChatEntity>>> call(String params) async {
-    return await repository.searchChatList(params);
+    return repository.searchChatList(params);
   }
 }

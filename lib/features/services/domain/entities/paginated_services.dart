@@ -1,4 +1,3 @@
-
 import 'service_entity.dart';
 import 'pagination_entity.dart';
 

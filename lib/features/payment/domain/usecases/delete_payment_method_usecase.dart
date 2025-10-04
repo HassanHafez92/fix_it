@@ -4,10 +4,11 @@ import '../../../../core/usecases/usecase.dart';
 import '../repositories/payment_methods_repository.dart';
 
 /// Use case for deleting a payment method.
-/// 
+///
 /// This use case encapsulates the business logic for deleting payment methods,
 /// including validation and business rules.
-class DeletePaymentMethodUseCase implements UseCase<void, DeletePaymentMethodParams> {
+class DeletePaymentMethodUseCase
+    implements UseCase<void, DeletePaymentMethodParams> {
   final PaymentMethodsRepository repository;
 
   DeletePaymentMethodUseCase(this.repository);
@@ -21,10 +22,12 @@ class DeletePaymentMethodUseCase implements UseCase<void, DeletePaymentMethodPar
 
     // Business rule: Check if this is the user's only payment method
     if (params.userId.isNotEmpty) {
-      final paymentMethodsResult = await repository.getPaymentMethods(params.userId);
+      final paymentMethodsResult =
+          await repository.getPaymentMethods(params.userId);
 
       final paymentMethods = paymentMethodsResult.fold(
-        (failure) => <dynamic>[], // If we can't get payment methods, proceed with deletion
+        (failure) =>
+            <dynamic>[], // If we can't get payment methods, proceed with deletion
         (methods) => methods,
       );
 
@@ -37,7 +40,7 @@ class DeletePaymentMethodUseCase implements UseCase<void, DeletePaymentMethodPar
     }
 
     // Delete payment method through repository
-    return await repository.deletePaymentMethod(params.paymentMethodId);
+    return repository.deletePaymentMethod(params.paymentMethodId);
   }
 }
 

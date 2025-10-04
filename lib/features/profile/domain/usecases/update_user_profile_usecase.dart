@@ -27,13 +27,15 @@ import '../repositories/user_profile_repository.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class UpdateUserProfileUseCase implements UseCase<UserProfileEntity, UserProfileEntity> {
+class UpdateUserProfileUseCase
+    implements UseCase<UserProfileEntity, UserProfileEntity> {
   final UserProfileRepository repository;
 
   UpdateUserProfileUseCase(this.repository);
 
   @override
-  Future<Either<Failure, UserProfileEntity>> call(UserProfileEntity profile) async {
-    return await repository.updateProfile(profile);
+  Future<Either<Failure, UserProfileEntity>> call(
+      UserProfileEntity profile) async {
+    return repository.updateProfile(profile);
   }
 }

@@ -21,7 +21,7 @@ class SubmitProviderReviewUseCase
   @override
   Future<Either<Failure, ReviewEntity>> call(
       SubmitProviderReviewParams params) async {
-    return await repository.submitProviderReview(
+    return repository.submitProviderReview(
       providerId: params.providerId,
       rating: params.rating,
       comment: params.comment,

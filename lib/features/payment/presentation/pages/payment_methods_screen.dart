@@ -38,15 +38,16 @@ class PaymentMethodsScreen extends StatefulWidget {
 
 class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load payment methods when the screen initializes.
@@ -56,19 +57,20 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-  title: Text(AppLocalizations.of(context)!.paymentMethods),
+        title: Text(AppLocalizations.of(context)!.paymentMethods),
       ),
       body: BlocListener<PaymentMethodsBloc, PaymentMethodsState>(
         listener: (context, state) {
@@ -113,7 +115,8 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () {
-                        safeAddEvent<PaymentMethodsBloc>(context, LoadPaymentMethodsEvent());
+                        safeAddEvent<PaymentMethodsBloc>(
+                            context, LoadPaymentMethodsEvent());
                       },
                       child: const Text('Try Again'),
                     ),
@@ -206,7 +209,8 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
               itemCount: state.paymentMethods.length,
               itemBuilder: (context, index) {
                 final paymentMethod = state.paymentMethods[index];
-                final isDefault = state.defaultPaymentMethod['id'] == paymentMethod['id'];
+                final isDefault =
+                    state.defaultPaymentMethod['id'] == paymentMethod['id'];
 
                 return PaymentMethodCard(
                   paymentMethod: paymentMethod,
@@ -235,7 +239,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-  title: const Text('Add Payment Method'),
+        title: const Text('Add Payment Method'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -286,7 +290,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-  title: const Text('Add Credit/Debit Card'),
+        title: const Text('Add Credit/Debit Card'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -343,23 +347,23 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
             },
             child: const Text('Cancel'),
           ),
-              ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-                safeAddEvent<PaymentMethodsBloc>(
-                  context,
-                  AddPaymentMethodEvent(
-                    type: 'credit_card',
-                    details: {
-                      'cardNumber': cardNumberController.text,
-                      'expiryDate': expiryDateController.text,
-                      'cardholderName': cardHolderNameController.text,
-                    },
-                  ),
-                );
-              },
-              child: const Text('Add Card'),
-            ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              safeAddEvent<PaymentMethodsBloc>(
+                context,
+                AddPaymentMethodEvent(
+                  type: 'credit_card',
+                  details: {
+                    'cardNumber': cardNumberController.text,
+                    'expiryDate': expiryDateController.text,
+                    'cardholderName': cardHolderNameController.text,
+                  },
+                ),
+              );
+            },
+            child: const Text('Add Card'),
+          ),
         ],
       ),
     );
@@ -371,7 +375,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-  title: const Text('Add PayPal Account'),
+        title: const Text('Add PayPal Account'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -405,7 +409,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                 ),
               );
             },
-              child: const Text('Add PayPal'),
+            child: const Text('Add PayPal'),
           ),
         ],
       ),
@@ -416,7 +420,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-  title: const Text('Add Apple Pay'),
+        title: const Text('Add Apple Pay'),
         content: const Text(
           'Apple Pay will use your default payment method from your Apple Wallet.',
         ),
@@ -435,7 +439,8 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                 AddPaymentMethodEvent(
                   type: 'apple_pay',
                   details: {
-                    'deviceId': 'device_id', // In a real app, this would be the actual device ID
+                    'deviceId':
+                        'device_id', // In a real app, this would be the actual device ID
                   },
                 ),
               );
@@ -447,11 +452,12 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
     );
   }
 
-  void _showDeleteConfirmationDialog(BuildContext context, String paymentMethodId) {
+  void _showDeleteConfirmationDialog(
+      BuildContext context, String paymentMethodId) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-  title: const Text('Delete Payment Method'),
+        title: const Text('Delete Payment Method'),
         content: const Text(
           'Are you sure you want to delete this payment method? This action cannot be undone.',
         ),

@@ -34,6 +34,6 @@ class GetUserProfileUseCase implements UseCase<UserProfileEntity, String> {
 
   @override
   Future<Either<Failure, UserProfileEntity>> call(String userId) async {
-    return await repository.getUserProfile(userId);
+    return repository.getUserProfile(userId);
   }
 }

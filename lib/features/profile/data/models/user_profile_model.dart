@@ -45,8 +45,8 @@ class UserProfileModel extends UserProfileEntity {
       profilePictureUrl: json['profilePictureUrl'] as String?,
       bio: json['bio'] as String?,
       paymentMethods: (json['paymentMethods'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
+              ?.map((e) => e as String)
+              .toList() ??
           const [],
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),

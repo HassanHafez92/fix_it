@@ -5,16 +5,18 @@ import '../entities/payment_method_entity.dart';
 import '../repositories/payment_methods_repository.dart';
 
 /// Use case for adding a new payment method.
-/// 
+///
 /// This use case encapsulates the business logic for adding payment methods,
 /// including validation and business rules.
-class AddPaymentMethodUseCase implements UseCase<PaymentMethodEntity, AddPaymentMethodParams> {
+class AddPaymentMethodUseCase
+    implements UseCase<PaymentMethodEntity, AddPaymentMethodParams> {
   final PaymentMethodsRepository repository;
 
   AddPaymentMethodUseCase(this.repository);
 
   @override
-  Future<Either<Failure, PaymentMethodEntity>> call(AddPaymentMethodParams params) async {
+  Future<Either<Failure, PaymentMethodEntity>> call(
+      AddPaymentMethodParams params) async {
     // Validate input parameters
     final validationResult = _validateParams(params);
     if (validationResult != null) {
@@ -38,7 +40,7 @@ class AddPaymentMethodUseCase implements UseCase<PaymentMethodEntity, AddPayment
     );
 
     // Add payment method through repository
-    return await repository.addPaymentMethod(paymentMethod);
+    return repository.addPaymentMethod(paymentMethod);
   }
 
   /// Validates the input parameters according to business rules
@@ -56,16 +58,20 @@ class AddPaymentMethodUseCase implements UseCase<PaymentMethodEntity, AddPayment
     }
 
     // Validate credit/debit card specific fields
-    if (params.type == PaymentMethodType.creditCard || params.type == PaymentMethodType.debitCard) {
+    if (params.type == PaymentMethodType.creditCard ||
+        params.type == PaymentMethodType.debitCard) {
       if (params.cardBrand == null || params.cardBrand!.isEmpty) {
         return 'Card brand is required for credit/debit cards';
       }
 
-      if (params.expiryMonth == null || params.expiryMonth! < 1 || params.expiryMonth! > 12) {
+      if (params.expiryMonth == null ||
+          params.expiryMonth! < 1 ||
+          params.expiryMonth! > 12) {
         return 'Valid expiry month is required for credit/debit cards';
       }
 
-      if (params.expiryYear == null || params.expiryYear! < DateTime.now().year) {
+      if (params.expiryYear == null ||
+          params.expiryYear! < DateTime.now().year) {
         return 'Valid expiry year is required for credit/debit cards';
       }
 

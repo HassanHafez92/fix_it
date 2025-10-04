@@ -29,14 +29,16 @@ import '../repositories/booking_repository.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class GetAvailableTimeSlotsUseCase implements UseCase<List<TimeSlotEntity>, GetAvailableTimeSlotsParams> {
+class GetAvailableTimeSlotsUseCase
+    implements UseCase<List<TimeSlotEntity>, GetAvailableTimeSlotsParams> {
   final BookingRepository repository;
 
   GetAvailableTimeSlotsUseCase(this.repository);
 
   @override
-  Future<Either<Failure, List<TimeSlotEntity>>> call(GetAvailableTimeSlotsParams params) async {
-    return await repository.getAvailableTimeSlots(
+  Future<Either<Failure, List<TimeSlotEntity>>> call(
+      GetAvailableTimeSlotsParams params) async {
+    return repository.getAvailableTimeSlots(
       providerId: params.providerId,
       date: params.date,
     );

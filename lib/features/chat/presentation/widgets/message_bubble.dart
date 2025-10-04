@@ -37,20 +37,22 @@ class MessageBubble extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12.0),
       child: Row(
-        mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment:
+            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         children: [
           if (!isMe) ...[
             // Avatar for the other person
@@ -76,8 +78,12 @@ class MessageBubble extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isMe ? AppTheme.primaryColor : Colors.grey[200],
                 borderRadius: BorderRadius.circular(16.0).copyWith(
-                  bottomLeft: isMe ? const Radius.circular(16.0) : const Radius.circular(4.0),
-                  bottomRight: isMe ? const Radius.circular(4.0) : const Radius.circular(16.0),
+                  bottomLeft: isMe
+                      ? const Radius.circular(16.0)
+                      : const Radius.circular(4.0),
+                  bottomRight: isMe
+                      ? const Radius.circular(4.0)
+                      : const Radius.circular(16.0),
                 ),
               ),
               child: Column(

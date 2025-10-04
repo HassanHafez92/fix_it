@@ -21,7 +21,7 @@ class GetNearbyProvidersUseCase
   @override
   Future<Either<Failure, List<ProviderEntity>>> call(
       GetNearbyProvidersParams params) async {
-    return await repository.getNearbyProviders(
+    return repository.getNearbyProviders(
       latitude: params.latitude,
       longitude: params.longitude,
       radius: params.radius,

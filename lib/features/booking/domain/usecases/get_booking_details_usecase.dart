@@ -38,7 +38,7 @@ class GetBookingDetailsUseCase
   @override
   Future<Either<Failure, BookingEntity>> call(
       GetBookingDetailsParams params) async {
-    return await repository.getBookingDetails(params.bookingId);
+    return repository.getBookingDetails(params.bookingId);
   }
 }
 

@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,15 +35,16 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
   bool _isFavorite = false;
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     _init();
@@ -63,15 +62,16 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     // ProviderDetailsBloc is expected to be provided higher in the tree.
     return Scaffold(
@@ -126,7 +126,7 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        Colors.black.withOpacity(0.7)
+                        Colors.black.withAlpha((0.7 * 255).round())
                       ],
                     ),
                   ),
@@ -195,7 +195,8 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                             '(${provider.reviewCount} reviews)',
                             style: GoogleFonts.cairo(
                               fontSize: 14,
-                              color: Colors.white.withOpacity(0.9),
+                              color:
+                                  Colors.white.withAlpha((0.9 * 255).round()),
                             ),
                           ),
                           const Spacer(),
@@ -259,7 +260,10 @@ class _ProviderDetailsScreenState extends State<ProviderDetailsScreen> {
                   if (provider.profileImage.isNotEmpty) {
                     buffer.writeln(provider.profileImage);
                   }
-                  await Share.share(buffer.toString(), subject: provider.name);
+                  await SharePlus.instance.share(ShareParams(
+                    text: buffer.toString(),
+                    subject: provider.name,
+                  ));
                 } catch (e) {
                   messenger.showSnackBar(
                     SnackBar(content: Text(errorText)),

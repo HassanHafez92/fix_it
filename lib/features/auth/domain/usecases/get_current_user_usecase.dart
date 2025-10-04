@@ -64,10 +64,10 @@ import '../repositories/auth_repository.dart';
 /// Example usage:
 /// ```dart
 /// final getCurrentUserUseCase = sl<GetCurrentUserUseCase>();
-/// 
+///
 /// // Check authentication status at app startup
 /// final result = await getCurrentUserUseCase(NoParams());
-/// 
+///
 /// result.fold(
 ///   (failure) {
 ///     switch (failure.runtimeType) {
@@ -104,7 +104,7 @@ import '../repositories/auth_repository.dart';
 ///     }
 ///   },
 /// );
-/// 
+///
 /// // Periodic refresh to keep data current
 /// Timer.periodic(Duration(minutes: 5), (_) async {
 ///   await getCurrentUserUseCase(NoParams());
@@ -160,7 +160,6 @@ class GetCurrentUserUseCase implements UseCase<UserEntity?, NoParams> {
   /// authentication state checking and data merging logic.
   @override
   Future<Either<Failure, UserEntity?>> call(NoParams params) async {
-    return await repository.getCurrentUser();
+    return repository.getCurrentUser();
   }
 }
-

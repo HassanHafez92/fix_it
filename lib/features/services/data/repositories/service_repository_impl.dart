@@ -50,7 +50,8 @@ class ServiceRepositoryImpl implements ServiceRepository {
         final paginatedServices = await remoteDataSource.getServicesPaginated();
 
         // Cache the new services
-        await localDataSource.cacheServices(paginatedServices.services.map((e) => e as ServiceModel).toList());
+        await localDataSource.cacheServices(
+            paginatedServices.services.map((e) => e as ServiceModel).toList());
 
         return Right(paginatedServices.services.map((e) => e).toList());
       } catch (e) {
@@ -73,13 +74,16 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
-  Future<Either<Failure, List<ServiceEntity>>> getServicesByCategory(String categoryId) async {
+  Future<Either<Failure, List<ServiceEntity>>> getServicesByCategory(
+      String categoryId) async {
     if (await networkInfo.isConnected) {
       try {
-        final paginatedServices = await remoteDataSource.getServicesByCategoryPaginated(categoryId);
+        final paginatedServices =
+            await remoteDataSource.getServicesByCategoryPaginated(categoryId);
 
         // Cache the new services
-        await localDataSource.cacheServices(paginatedServices.services.map((e) => e as ServiceModel).toList());
+        await localDataSource.cacheServices(
+            paginatedServices.services.map((e) => e as ServiceModel).toList());
 
         return Right(paginatedServices.services.map((e) => e).toList());
       } catch (e) {
@@ -114,7 +118,8 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
-  Future<Either<Failure, ServiceEntity>> getServiceDetails(String serviceId) async {
+  Future<Either<Failure, ServiceEntity>> getServiceDetails(
+      String serviceId) async {
     if (await networkInfo.isConnected) {
       try {
         final service = await remoteDataSource.getServiceDetails(serviceId);
@@ -125,7 +130,8 @@ class ServiceRepositoryImpl implements ServiceRepository {
       }
     } else {
       try {
-        final service = await localDataSource.getCachedServiceDetails(serviceId);
+        final service =
+            await localDataSource.getCachedServiceDetails(serviceId);
         if (service != null) {
           return Right(service);
         } else {
@@ -138,7 +144,8 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
-  Future<Either<Failure, List<ServiceEntity>>> searchServices(String query) async {
+  Future<Either<Failure, List<ServiceEntity>>> searchServices(
+      String query) async {
     if (await networkInfo.isConnected) {
       try {
         final services = await remoteDataSource.searchServices(query);

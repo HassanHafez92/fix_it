@@ -45,15 +45,16 @@ class _AuthWrapperState extends State<AuthWrapper> {
   /// here; the [AuthBloc] performs network/database work. Starts the
   /// fallback timer when the widget is inserted in the tree.
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
   }

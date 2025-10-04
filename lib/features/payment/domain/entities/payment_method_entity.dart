@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// Entity representing a payment method in the domain layer.
-/// 
+///
 /// This entity encapsulates all the business logic properties
 /// of a payment method without any dependencies on external frameworks.
 class PaymentMethodEntity extends Equatable {

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/core/services/localization_service.dart';
 import 'user_type_selection_event.dart';
 import 'user_type_selection_state.dart';
+
 /// UserTypeSelectionBloc
 ///
 /// Business rules:
@@ -12,7 +13,6 @@ import 'user_type_selection_state.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class UserTypeSelectionBloc
     extends Bloc<UserTypeSelectionEvent, UserTypeSelectionState> {

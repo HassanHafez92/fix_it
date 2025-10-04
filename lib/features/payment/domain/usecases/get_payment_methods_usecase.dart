@@ -5,16 +5,18 @@ import '../entities/payment_method_entity.dart';
 import '../repositories/payment_methods_repository.dart';
 
 /// Use case for retrieving all payment methods for a user.
-/// 
+///
 /// This use case encapsulates the business logic for getting payment methods,
 /// including any validation or business rules that should be applied.
-class GetPaymentMethodsUseCase implements UseCase<List<PaymentMethodEntity>, GetPaymentMethodsParams> {
+class GetPaymentMethodsUseCase
+    implements UseCase<List<PaymentMethodEntity>, GetPaymentMethodsParams> {
   final PaymentMethodsRepository repository;
 
   GetPaymentMethodsUseCase(this.repository);
 
   @override
-  Future<Either<Failure, List<PaymentMethodEntity>>> call(GetPaymentMethodsParams params) async {
+  Future<Either<Failure, List<PaymentMethodEntity>>> call(
+      GetPaymentMethodsParams params) async {
     // Validate input parameters
     if (params.userId.isEmpty) {
       return Left(ValidationFailure('User ID cannot be empty'));

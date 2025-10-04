@@ -25,12 +25,14 @@ import '../models/user_model.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// AuthFirebaseDataSource
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class AuthFirebaseDataSource {
+abstract
+
+    /// AuthFirebaseDataSource
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class AuthFirebaseDataSource {
   Future<UserModel> signIn({required String email, required String password});
   Future<UserModel> signInWithGoogle();
   Future<UserModel> signUp({
@@ -86,31 +88,43 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
         _firestore = firestore ?? FirebaseFirestore.instance;
 
   @override
-/// signInWithGoogle
-///
-/// Returns: 
+
+  /// signInWithGoogle
+  /// Signs in the user using Google Sign-In and ensures a corresponding
+  /// Firestore user document exists.
+  ///
+  /// Parameters:
+  /// - None. The method launches the Google sign-in flow using the
+  ///   configured Firebase Google provider.
+  ///
+  /// Returns:
+  /// A [UserModel] representing the signed-in user. If this is the
+  /// first time the user signs in with Google, a new Firestore user
+  /// document will be created and returned.
   Future<UserModel> signInWithGoogle() async {
     try {
       // Create a Google provider
       final GoogleAuthProvider googleProvider = GoogleAuthProvider();
-      
+
       // Sign in with Google
       final userCredential = await _auth.signInWithPopup(googleProvider);
       final user = userCredential.user;
-/// if
-///
-/// @param user 
-      
+
+      /// if
+      ///
+      /// @param user
+
       if (user == null) {
         throw Exception('Google sign in failed');
       }
-      
+
       // Check if user document exists in Firestore
       // This determines if this is a first-time Google sign-in or returning user
       final userDoc = await _firestore.collection('users').doc(user.uid).get();
-/// if
-///
-      
+
+      /// if
+      ///
+
       if (!userDoc.exists) {
         // Create user document if it doesn't exist
         final userModel = UserModel(
@@ -123,8 +137,11 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
           createdAt: DateTime.now(),
           updatedAt: DateTime.now(),
         );
-        
-        await _firestore.collection('users').doc(user.uid).set(userModel.toJson());
+
+        await _firestore
+            .collection('users')
+            .doc(user.uid)
+            .set(userModel.toJson());
         return userModel;
       } else {
         // Return existing user
@@ -138,21 +155,31 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// signIn
-///
-/// @param email 
-/// @param password 
-/// Returns: 
-  Future<UserModel> signIn({required String email, required String password}) async {
+
+  /// signIn
+  ///
+  /// Signs in a user with email and password.
+  ///
+  /// Parameters:
+  /// - [email]: The user's email address used for authentication.
+  /// - [password]: The user's account password.
+  ///
+  /// Returns:
+  /// A [UserModel] representing the authenticated user. The returned
+  /// model contains profile information loaded from Firestore. Throws
+  /// an [Exception] when authentication fails.
+  Future<UserModel> signIn(
+      {required String email, required String password}) async {
     try {
       final userCredential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
       final user = userCredential.user;
-/// if
-///
-/// @param user 
+
+      /// if
+      ///
+      /// @param user
       if (user == null) {
         throw Exception('Sign in failed');
       }
@@ -165,14 +192,20 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// signUp
-///
-/// @param email 
-/// @param password 
-/// @param fullName 
-/// @param phoneNumber 
-/// @param userType 
-/// Returns: 
+
+  /// signUp
+  ///
+  /// Registers a new user with email and password and creates a Firestore profile.
+  ///
+  /// Parameters:
+  /// - [email]: New user's email address.
+  /// - [password]: New user's password.
+  /// - [fullName]: Full name to store in the profile.
+  /// - [phoneNumber]: Contact phone number.
+  /// - [userType]: The role of the user ('client' or 'provider').
+  ///
+  /// Returns:
+  /// A [UserModel] for the newly created user.
   Future<UserModel> signUp({
     required String email,
     required String password,
@@ -186,9 +219,10 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
         password: password,
       );
       final user = userCredential.user;
-/// if
-///
-/// @param user 
+
+      /// if
+      ///
+      /// @param user
       if (user == null) {
         throw Exception('Sign up failed');
       }
@@ -208,7 +242,10 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
         updatedAt: DateTime.now(),
       );
 
-      await _firestore.collection('users').doc(user.uid).set(userModel.toJson());
+      await _firestore
+          .collection('users')
+          .doc(user.uid)
+          .set(userModel.toJson());
 
       return userModel;
     } on FirebaseAuthException catch (e) {
@@ -219,9 +256,10 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// signOut
-///
-/// Returns: 
+
+  /// signOut
+  ///
+  /// Returns:
   Future<void> signOut() async {
     try {
       await _auth.signOut();
@@ -231,9 +269,13 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// getCurrentUser
-///
-/// Returns: 
+
+  /// getCurrentUser
+  ///
+  /// Retrieves the currently authenticated user, if any.
+  ///
+  /// Returns:
+  /// A [UserModel] for the current user, or null if no user is signed in.
   Future<UserModel?> getCurrentUser() async {
     try {
       final user = _auth.currentUser;
@@ -245,10 +287,16 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// forgotPassword
-///
-/// @param email 
-/// Returns: 
+
+  /// forgotPassword
+  ///
+  /// Sends a password reset email to the provided address.
+  ///
+  /// Parameters:
+  /// - [email]: Email address to send the reset link to.
+  ///
+  /// Returns:
+  /// A [Future] that completes when the email is sent.
   Future<void> forgotPassword({required String email}) async {
     try {
       await _auth.sendPasswordResetEmail(email: email);
@@ -260,12 +308,18 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// updateProfile
-///
-/// @param fullName 
-/// @param phoneNumber 
-/// @param profilePictureUrl 
-/// Returns: 
+
+  /// updateProfile
+  ///
+  /// Updates the currently signed-in user's profile information.
+  ///
+  /// Parameters:
+  /// - [fullName]: New full name to update.
+  /// - [phoneNumber]: Optional phone number to update.
+  /// - [profilePictureUrl]: Optional profile picture URL to update.
+  ///
+  /// Returns:
+  /// The updated [UserModel] after applying changes.
   Future<UserModel> updateProfile({
     required String fullName,
     String? phoneNumber,
@@ -273,17 +327,19 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }) async {
     try {
       final user = _auth.currentUser;
-/// if
-///
-/// @param user 
+
+      /// if
+      ///
+      /// @param user
       if (user == null) {
         throw Exception('No user is currently signed in');
       }
 
       // Update Firebase Auth profile
       await user.updateDisplayName(fullName);
-/// if
-///
+
+      /// if
+      ///
       if (profilePictureUrl != null) {
         await user.updatePhotoURL(profilePictureUrl);
       }
@@ -294,13 +350,15 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
         'fullName': fullName,
         'updatedAt': DateTime.now(),
       };
-/// if
-///
+
+      /// if
+      ///
       if (phoneNumber != null) {
         updateData['phoneNumber'] = phoneNumber;
       }
-/// if
-///
+
+      /// if
+      ///
       if (profilePictureUrl != null) {
         updateData['profilePictureUrl'] = profilePictureUrl;
       }
@@ -314,16 +372,23 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
   }
 
   @override
-/// changePassword
-///
-/// @param newPassword 
-/// Returns: 
+
+  /// changePassword
+  ///
+  /// Changes the password for the currently authenticated user.
+  ///
+  /// Parameters:
+  /// - [newPassword]: New password to set for the user.
+  ///
+  /// Returns:
+  /// A [Future] that completes when the password change operation finishes.
   Future<void> changePassword({required String newPassword}) async {
     try {
       final user = _auth.currentUser;
-/// if
-///
-/// @param user 
+
+      /// if
+      ///
+      /// @param user
       if (user == null) {
         throw Exception('No user is currently signed in');
       }
@@ -337,21 +402,23 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
 
   @override
   Stream<User?> get authStateChanges => _auth.authStateChanges();
-/// _getUserModelFromFirebaseUser
-///
-/// @param user 
-/// Returns: 
+
+  /// _getUserModelFromFirebaseUser
+  ///
+  /// @param user
+  /// Returns:
 
   Future<UserModel> _getUserModelFromFirebaseUser(User user) async {
     try {
       final userDoc = await _firestore.collection('users').doc(user.uid).get();
-/// if
-///
+
+      /// if
+      ///
       if (userDoc.exists) {
         final data = userDoc.data()!;
         // Ensure userType is not null
-/// if
-///
+        /// if
+        ///
         if (data['userType'] == null) {
           data['userType'] = 'customer'; // Default user type
         }
@@ -368,21 +435,25 @@ class AuthFirebaseDataSourceImpl implements AuthFirebaseDataSource {
           createdAt: DateTime.now(),
           updatedAt: DateTime.now(),
         );
-        await _firestore.collection('users').doc(user.uid).set(userModel.toJson());
+        await _firestore
+            .collection('users')
+            .doc(user.uid)
+            .set(userModel.toJson());
         return userModel;
       }
     } catch (e) {
       throw Exception('Failed to get user data: ${e.toString()}');
     }
   }
-/// _handleFirebaseAuthException
-///
-/// @param e 
-/// Returns: 
+
+  /// _handleFirebaseAuthException
+  ///
+  /// @param e
+  /// Returns:
 
   Exception _handleFirebaseAuthException(FirebaseAuthException e) {
-/// switch
-///
+    /// switch
+    ///
     switch (e.code) {
       case 'user-not-found':
         return Exception('No user found with this email address');

@@ -38,7 +38,7 @@ class RescheduleBookingUseCase
   @override
   Future<Either<Failure, BookingEntity>> call(
       RescheduleBookingParams params) async {
-    return await repository.rescheduleBooking(
+    return repository.rescheduleBooking(
       bookingId: params.bookingId,
       newDate: params.newDate,
       newTimeSlot: params.newTimeSlot,

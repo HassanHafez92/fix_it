@@ -35,6 +35,6 @@ class GetUserBookingsUseCase implements UseCase<List<BookingEntity>, NoParams> {
 
   @override
   Future<Either<Failure, List<BookingEntity>>> call(NoParams params) async {
-    return await repository.getUserBookings();
+    return repository.getUserBookings();
   }
 }

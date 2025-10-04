@@ -51,9 +51,9 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
     }
     await prefs.setString('locale', localeString);
     print('LocaleBloc: saved locale $localeString to prefs');
-  // Update global text direction service so widgets using
-  // DirectionalityWrapper reflect the new locale immediately.
-  TextDirectionService().setTextDirection(event.locale);
+    // Update global text direction service so widgets using
+    // DirectionalityWrapper reflect the new locale immediately.
+    TextDirectionService().setTextDirection(event.locale);
     emit(LocaleState(event.locale));
   }
 
@@ -78,8 +78,8 @@ class LocaleBloc extends Bloc<LocaleEvent, LocaleState> {
 
     // Default to English if no saved locale
     print('LocaleBloc: no saved locale, defaulting to en');
-  final defaultLocale = const Locale('en');
-  TextDirectionService().setTextDirection(defaultLocale);
-  emit(LocaleState(defaultLocale));
+    final defaultLocale = const Locale('en');
+    TextDirectionService().setTextDirection(defaultLocale);
+    emit(LocaleState(defaultLocale));
   }
 }

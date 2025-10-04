@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -109,15 +108,12 @@ void main() async {
     // Check if coverage meets targets
     if (coveragePercentage < TestConfig.unitTestCoverageTarget) {
       exit(1);
-    } else {
-    }
-
+    } else {}
 
     // Generate HTML report
     await Process.run('genhtml', [
       'coverage/lcov.info',
       '--output-dir=coverage/html',
     ]);
-
   });
 }

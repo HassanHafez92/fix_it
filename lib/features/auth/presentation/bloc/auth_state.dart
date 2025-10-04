@@ -23,12 +23,14 @@ part of 'auth_bloc.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// AuthState
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class AuthState extends Equatable {
+abstract
+
+    /// AuthState
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class AuthState extends Equatable {
   const AuthState();
 
   @override

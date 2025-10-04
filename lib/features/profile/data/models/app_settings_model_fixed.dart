@@ -1,4 +1,5 @@
 import '../../domain/entities/app_settings_entity.dart';
+
 /// AppSettingsModel
 ///
 /// Business Rules:
@@ -100,9 +101,12 @@ class AppSettingsModel extends AppSettingsEntity {
     return AppSettingsModel(
       language: language ?? this.language,
       currency: currency ?? this.currency,
-      pushNotificationsEnabled: pushNotificationsEnabled ?? this.pushNotificationsEnabled,
-      emailNotificationsEnabled: emailNotificationsEnabled ?? this.emailNotificationsEnabled,
-      locationServicesEnabled: locationServicesEnabled ?? this.locationServicesEnabled,
+      pushNotificationsEnabled:
+          pushNotificationsEnabled ?? this.pushNotificationsEnabled,
+      emailNotificationsEnabled:
+          emailNotificationsEnabled ?? this.emailNotificationsEnabled,
+      locationServicesEnabled:
+          locationServicesEnabled ?? this.locationServicesEnabled,
       dataSharingEnabled: dataSharingEnabled ?? this.dataSharingEnabled,
       theme: theme ?? this.theme,
     );

@@ -27,7 +27,8 @@ part 'contact_support_state.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class ContactSupportBloc extends Bloc<ContactSupportEvent, ContactSupportState> {
+class ContactSupportBloc
+    extends Bloc<ContactSupportEvent, ContactSupportState> {
   ContactSupportBloc() : super(ContactSupportInitial()) {
     on<SendMessageEvent>(_onSendMessage);
   }

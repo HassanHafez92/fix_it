@@ -34,6 +34,6 @@ class UpdateAppSettingsUseCase implements UseCase<void, AppSettingsEntity> {
 
   @override
   Future<Either<Failure, void>> call(AppSettingsEntity settings) async {
-    return await repository.updateAppSettings(settings);
+    return repository.updateAppSettings(settings);
   }
 }

@@ -68,16 +68,16 @@ import '../repositories/auth_repository.dart';
 /// Example usage:
 /// ```dart
 /// final signInWithGoogleUseCase = sl<SignInWithGoogleUseCase>();
-/// 
+///
 /// // Standard Google Sign-In flow
 /// void handleGoogleSignIn() async {
 ///   // Show loading state
 ///   showGoogleSignInLoading();
-///   
+///
 ///   final result = await signInWithGoogleUseCase(NoParams());
-///   
+///
 ///   hideGoogleSignInLoading();
-///   
+///
 ///   result.fold(
 ///     (failure) {
 ///       switch (failure.runtimeType) {
@@ -100,7 +100,7 @@ import '../repositories/auth_repository.dart';
 ///     (user) {
 ///       // Successful authentication
 ///       showWelcomeMessage('Welcome, \${user.displayName}!');
-///       
+///
 ///       if (user.isProvider) {
 ///         navigateToProviderDashboard(user);
 ///       } else {
@@ -159,6 +159,6 @@ class SignInWithGoogleUseCase implements UseCase<UserEntity, NoParams> {
   /// OAuth flow coordination and Firebase integration.
   @override
   Future<Either<Failure, UserEntity>> call(NoParams params) async {
-    return await repository.signInWithGoogle();
+    return repository.signInWithGoogle();
   }
 }

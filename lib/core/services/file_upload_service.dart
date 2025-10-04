@@ -31,12 +31,14 @@ import 'package:permission_handler/permission_handler.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// FileUploadService
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class FileUploadService {
+abstract
+
+    /// FileUploadService
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class FileUploadService {
   Future<bool> requestStoragePermission();
   Future<File?> pickImageFromGallery();
   Future<File?> pickImageFromCamera();
@@ -281,16 +283,11 @@ class FileUploadServiceImpl implements FileUploadService {
 
   @override
   Future<List<String>> uploadMultipleFiles(List<File> files) async {
-    List<String> uploadedUrls = [];
-
-    for (File file in files) {
-      String? url = await uploadFile(file);
-      if (url != null) {
-        uploadedUrls.add(url);
-      }
-    }
-
-    return uploadedUrls;
+    // Upload files in parallel for better throughput. We keep the uploadFile
+    // semantics (returns null on failure) and filter out failures afterward.
+    final futures = files.map((file) => uploadFile(file));
+    final results = await Future.wait(futures);
+    return results.whereType<String>().toList();
   }
 
   @override
@@ -311,12 +308,12 @@ class FileUploadServiceImpl implements FileUploadService {
 
   // Helper method to get cache directory for temporary files
   Future<Directory> getCacheDirectory() async {
-    return await getTemporaryDirectory();
+    return getTemporaryDirectory();
   }
 
   // Helper method to get app documents directory
   Future<Directory> getDocumentsDirectory() async {
-    return await getApplicationDocumentsDirectory();
+    return getApplicationDocumentsDirectory();
   }
 
   // Helper method to compress image before upload
@@ -328,7 +325,7 @@ class FileUploadServiceImpl implements FileUploadService {
 
       // In a real implementation, you might use a package like flutter_image_compress
       // For now, we'll just copy the file
-      return await imageFile.copy(compressedPath);
+      return imageFile.copy(compressedPath);
     } catch (e) {
       return null;
     }

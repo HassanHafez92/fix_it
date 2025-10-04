@@ -47,12 +47,18 @@ class SignInWithGoogleUseCase implements UseCase<UserEntity, NoParams> {
   SignInWithGoogleUseCase({required this.repository});
 
   @override
+
+  /// call
+  ///
+  /// @param params
+  /// Returns:
   Future<UserEntity> call(NoParams params) async {
     try {
       final result = await repository.signInWithGoogle();
-      
+
       return result.fold(
-        (failure) => throw Exception('Failed to sign in with Google: ${failure.message}'),
+        (failure) => throw Exception(
+            'Failed to sign in with Google: ${failure.message}'),
         (userEntity) => userEntity,
       );
     } catch (e) {

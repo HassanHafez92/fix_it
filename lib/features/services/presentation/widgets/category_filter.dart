@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:fix_it/core/utils/bloc_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,15 +40,16 @@ class _CategoryFilterState extends State<CategoryFilter> {
   String? selectedCategoryId;
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -59,15 +58,16 @@ class _CategoryFilterState extends State<CategoryFilter> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
@@ -212,7 +212,9 @@ class _CategoryFilterState extends State<CategoryFilter> {
                   '$serviceCount',
                   style: GoogleFonts.cairo(
                     fontSize: 10,
-                    color: isSelected ? Colors.white.withOpacity(0.8) : Colors.grey[500],
+                    color: isSelected
+                        ? Colors.white.withAlpha((0.8 * 255).round())
+                        : Colors.grey[500],
                   ),
                 ),
             ],

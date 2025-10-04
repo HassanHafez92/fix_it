@@ -4,18 +4,20 @@ import '../../../../core/error/exceptions.dart';
 import '../models/payment_method_model.dart';
 
 /// Local data source for payment methods using SharedPreferences.
-/// 
+///
 /// This class handles local caching of payment methods for offline access
 /// and faster loading times.
 abstract class PaymentMethodsLocalDataSource {
   /// Caches payment methods locally
-  Future<void> cachePaymentMethods(String userId, List<PaymentMethodModel> paymentMethods);
+  Future<void> cachePaymentMethods(
+      String userId, List<PaymentMethodModel> paymentMethods);
 
   /// Retrieves cached payment methods
   Future<List<PaymentMethodModel>> getCachedPaymentMethods(String userId);
 
   /// Caches the default payment method
-  Future<void> cacheDefaultPaymentMethod(String userId, PaymentMethodModel? paymentMethod);
+  Future<void> cacheDefaultPaymentMethod(
+      String userId, PaymentMethodModel? paymentMethod);
 
   /// Retrieves the cached default payment method
   Future<PaymentMethodModel?> getCachedDefaultPaymentMethod(String userId);
@@ -28,14 +30,16 @@ abstract class PaymentMethodsLocalDataSource {
 }
 
 /// Implementation of PaymentMethodsLocalDataSource using SharedPreferences
-class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource {
+class PaymentMethodsLocalDataSourceImpl
+    implements PaymentMethodsLocalDataSource {
   final SharedPreferences sharedPreferences;
 
   /// Key prefix for payment methods cache
   static const String paymentMethodsKey = 'CACHED_PAYMENT_METHODS_';
 
   /// Key prefix for default payment method cache
-  static const String defaultPaymentMethodKey = 'CACHED_DEFAULT_PAYMENT_METHOD_';
+  static const String defaultPaymentMethodKey =
+      'CACHED_DEFAULT_PAYMENT_METHOD_';
 
   /// Key for cache timestamp
   static const String cacheTimestampKey = 'PAYMENT_METHODS_CACHE_TIMESTAMP_';
@@ -46,20 +50,21 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
   PaymentMethodsLocalDataSourceImpl({required this.sharedPreferences});
 
   @override
-  Future<void> cachePaymentMethods(String userId, List<PaymentMethodModel> paymentMethods) async {
+  Future<void> cachePaymentMethods(
+      String userId, List<PaymentMethodModel> paymentMethods) async {
     try {
       final cacheKey = paymentMethodsKey + userId;
       final timestampKey = cacheTimestampKey + userId;
 
       // Convert payment methods to JSON
-      final paymentMethodsJson = paymentMethods
-          .map((method) => method.toJson())
-          .toList();
+      final paymentMethodsJson =
+          paymentMethods.map((method) => method.toJson()).toList();
 
       // Cache the data and timestamp
       await Future.wait([
         sharedPreferences.setString(cacheKey, json.encode(paymentMethodsJson)),
-        sharedPreferences.setInt(timestampKey, DateTime.now().millisecondsSinceEpoch),
+        sharedPreferences.setInt(
+            timestampKey, DateTime.now().millisecondsSinceEpoch),
       ]);
     } catch (e) {
       throw CacheException(message: 'Failed to cache payment methods: $e');
@@ -67,7 +72,8 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
   }
 
   @override
-  Future<List<PaymentMethodModel>> getCachedPaymentMethods(String userId) async {
+  Future<List<PaymentMethodModel>> getCachedPaymentMethods(
+      String userId) async {
     try {
       final cacheKey = paymentMethodsKey + userId;
       final timestampKey = cacheTimestampKey + userId;
@@ -94,16 +100,19 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
       // Parse and return cached data
       final List<dynamic> jsonList = json.decode(cachedData);
       return jsonList
-          .map((jsonItem) => PaymentMethodModel.fromJson(jsonItem as Map<String, dynamic>))
+          .map((jsonItem) =>
+              PaymentMethodModel.fromJson(jsonItem as Map<String, dynamic>))
           .toList();
     } catch (e) {
       if (e is CacheException) rethrow;
-      throw CacheException(message: 'Failed to retrieve cached payment methods: $e');
+      throw CacheException(
+          message: 'Failed to retrieve cached payment methods: $e');
     }
   }
 
   @override
-  Future<void> cacheDefaultPaymentMethod(String userId, PaymentMethodModel? paymentMethod) async {
+  Future<void> cacheDefaultPaymentMethod(
+      String userId, PaymentMethodModel? paymentMethod) async {
     try {
       final cacheKey = defaultPaymentMethodKey + userId;
 
@@ -114,12 +123,14 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
         await sharedPreferences.setString(cacheKey, paymentMethodJson);
       }
     } catch (e) {
-      throw CacheException(message: 'Failed to cache default payment method: $e');
+      throw CacheException(
+          message: 'Failed to cache default payment method: $e');
     }
   }
 
   @override
-  Future<PaymentMethodModel?> getCachedDefaultPaymentMethod(String userId) async {
+  Future<PaymentMethodModel?> getCachedDefaultPaymentMethod(
+      String userId) async {
     try {
       final cacheKey = defaultPaymentMethodKey + userId;
       final cachedData = sharedPreferences.getString(cacheKey);
@@ -131,7 +142,8 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
       final Map<String, dynamic> jsonData = json.decode(cachedData);
       return PaymentMethodModel.fromJson(jsonData);
     } catch (e) {
-      throw CacheException(message: 'Failed to retrieve cached default payment method: $e');
+      throw CacheException(
+          message: 'Failed to retrieve cached default payment method: $e');
     }
   }
 
@@ -148,7 +160,8 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
         sharedPreferences.remove(defaultKey),
       ]);
     } catch (e) {
-      throw CacheException(message: 'Failed to clear cached payment methods: $e');
+      throw CacheException(
+          message: 'Failed to clear cached payment methods: $e');
     }
   }
 
@@ -156,17 +169,18 @@ class PaymentMethodsLocalDataSourceImpl implements PaymentMethodsLocalDataSource
   Future<void> clearAllCache() async {
     try {
       final keys = sharedPreferences.getKeys();
-      final paymentMethodKeys = keys.where((key) => 
-        key.startsWith(paymentMethodsKey) ||
-        key.startsWith(defaultPaymentMethodKey) ||
-        key.startsWith(cacheTimestampKey)
-      ).toList();
+      final paymentMethodKeys = keys
+          .where((key) =>
+              key.startsWith(paymentMethodsKey) ||
+              key.startsWith(defaultPaymentMethodKey) ||
+              key.startsWith(cacheTimestampKey))
+          .toList();
 
       await Future.wait(
-        paymentMethodKeys.map((key) => sharedPreferences.remove(key))
-      );
+          paymentMethodKeys.map((key) => sharedPreferences.remove(key)));
     } catch (e) {
-      throw CacheException(message: 'Failed to clear all payment methods cache: $e');
+      throw CacheException(
+          message: 'Failed to clear all payment methods cache: $e');
     }
   }
 

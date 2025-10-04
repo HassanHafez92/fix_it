@@ -1,13 +1,11 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_constants.dart';
-import 'package:fix_it/core/utils/app_routes.dart';
-import 'package:fix_it/l10n/app_localizations.dart';
+import '../../../../core/utils/app_routes.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
-import 'package:fix_it/core/utils/bloc_utils.dart';
+import '../../../../core/utils/bloc_utils.dart';
 
 /// HomeScreen
 ///
@@ -35,23 +33,38 @@ import 'package:fix_it/core/utils/bloc_utils.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  // Quick summary:
+  // - This file defines the app's main landing page (home/dashboard).
+  // - It is a presentational widget (StatelessWidget) that composes
+  //   smaller UI pieces (welcome banner, services grid, quick actions).
+  // - Navigation is handled via named routes (see `AppRoutes`).
+  // - Lightweight logic: menu actions dispatch auth events (see safeAddEvent).
+
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
+    // High-level layout:
+    // - AppBar: notifications + overflow menu (profile/settings/logout)
+    // - Body: scrollable column with a welcome banner, services grid, and
+    //   quick action cards. Keep UI responsive by using shrinkWrap on grids.
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: const Color.fromARGB(255, 86, 44, 44),
+      // Top app bar: title, notifications button and overflow menu.
+      // The overflow menu uses `safeAddEvent<AuthBloc>(..., SignOutEvent())`
+      // to trigger sign out while tolerating missing providers (DI fallback).
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color.fromARGB(255, 177, 70, 70),
         elevation: 0,
         title: Text(
           AppConstants.appName,
@@ -68,6 +81,12 @@ class HomeScreen extends StatelessWidget {
             },
           ),
           PopupMenuButton<String>(
+            color: Colors.black,
+            // Ensure the menu icon contrasts with the AppBar background
+            icon: Icon(
+              Icons.more_vert,
+              color: theme.primaryColor,
+            ),
             onSelected: (value) {
               if (value == 'logout') {
                 safeAddEvent<AuthBloc>(context, SignOutEvent());
@@ -78,9 +97,12 @@ class HomeScreen extends StatelessWidget {
                 value: 'profile',
                 child: Row(
                   children: [
-                    Icon(Icons.person_outline),
-                    SizedBox(width: 8),
-                    Text(AppLocalizations.of(context)!.profile),
+                    Icon(Icons.person_outline, color: theme.primaryColor),
+                    const SizedBox(width: 8),
+                    Text(
+                      AppLocalizations.of(context)!.profile,
+                      style: TextStyle(color: Colors.black87),
+                    ),
                   ],
                 ),
               ),
@@ -88,9 +110,12 @@ class HomeScreen extends StatelessWidget {
                 value: 'settings',
                 child: Row(
                   children: [
-                    Icon(Icons.settings_outlined),
-                    SizedBox(width: 8),
-                    Text(AppLocalizations.of(context)!.settings),
+                    Icon(Icons.settings_outlined, color: theme.primaryColor),
+                    const SizedBox(width: 8),
+                    Text(
+                      AppLocalizations.of(context)!.settings,
+                      style: TextStyle(color: Colors.black87),
+                    ),
                   ],
                 ),
               ),
@@ -98,9 +123,12 @@ class HomeScreen extends StatelessWidget {
                 value: 'logout',
                 child: Row(
                   children: [
-                    Icon(Icons.logout),
-                    SizedBox(width: 8),
-                    Text(AppLocalizations.of(context)!.logoutTitle),
+                    Icon(Icons.logout, color: theme.primaryColor),
+                    const SizedBox(width: 8),
+                    Text(
+                      AppLocalizations.of(context)!.logoutTitle,
+                      style: TextStyle(color: Colors.black87),
+                    ),
                   ],
                 ),
               ),
@@ -108,12 +136,16 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+      // Body is a vertical scrollable area containing the main sections.
+      // Use SingleChildScrollView + Column for simple stacked layout.
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Welcome Section
+            // - Large banner showing app title and a short description.
+            // - Uses a gradient based on Theme primary color for branding.
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -121,7 +153,7 @@ class HomeScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     theme.primaryColor,
-                    theme.primaryColor.withOpacity(0.8)
+                    theme.primaryColor.withAlpha((0.8 * 255).round())
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -144,7 +176,7 @@ class HomeScreen extends StatelessWidget {
                     AppLocalizations.of(context)!.about,
                     style: GoogleFonts.cairo(
                       fontSize: 16,
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withAlpha((0.9 * 255).round()),
                     ),
                   ),
                 ],
@@ -154,6 +186,8 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Services Section
+            // - Grid of service category cards. Each card navigates to the
+            //   provider search page (filtered by category in the real app).
             Text(
               AppLocalizations.of(context)!.ourServices,
               style: GoogleFonts.cairo(
@@ -165,6 +199,8 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: 16),
 
+            // The services grid is non-scrolling (shrinkWrap) so it sits
+            // inside the main scroll view and does not capture gestures.
             GridView.count(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -214,6 +250,8 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 24),
 
             // Quick Actions
+            // - Two prominent action cards (Book Service, My Bookings).
+            // - Each card navigates to a named route defined in `AppRoutes`.
             Text(
               AppLocalizations.of(context)!.quickActions,
               style: GoogleFonts.cairo(
@@ -258,13 +296,17 @@ class HomeScreen extends StatelessWidget {
     IconData icon,
     Color color,
   ) {
+    // Contract:
+    // - Inputs: BuildContext, localized title, icon and accent color.
+    // - Output: tappable visual card that navigates to the provider search
+    //   page when pressed. Lightweight, presentational only.
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -286,7 +328,7 @@ class HomeScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withAlpha((0.1 * 255).round()),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -318,6 +360,12 @@ class HomeScreen extends StatelessWidget {
     IconData icon,
     Color color,
   ) {
+    // Contract:
+    // - Inputs: BuildContext, localized title, icon and accent color.
+    // - Output: a horizontal action card that performs a navigation when
+    //   tapped (service selection or bookings). Title equality is used to
+    //   decide the route here; in a more robust design pass an enum or
+    //   callback instead.
     return Container(
       height: 80,
       decoration: BoxDecoration(
@@ -325,7 +373,7 @@ class HomeScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withAlpha((0.1 * 255).round()),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -349,7 +397,7 @@ class HomeScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withAlpha((0.1 * 255).round()),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(

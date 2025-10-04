@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
@@ -22,8 +21,8 @@ class CacheService {
   CacheService({
     int maxCacheSize = _defaultCacheSize,
     Duration cacheExpiration = _defaultCacheExpiration,
-  }) : _maxCacheSize = maxCacheSize,
-       _cacheDirectory = 'cache';
+  })  : _maxCacheSize = maxCacheSize,
+        _cacheDirectory = 'cache';
 
   /// Initialize the cache service
   Future<void> initialize() async {
@@ -122,7 +121,8 @@ class CacheService {
     int totalSize = 1024 * 1024; // 1MB
     int expiredItems = 2;
 
-    debugPrint('Cache stats: $totalItems items, $totalSize bytes, $expiredItems expired');
+    debugPrint(
+        'Cache stats: $totalItems items, $totalSize bytes, $expiredItems expired');
 
     return {
       'totalItems': totalItems,
@@ -152,7 +152,8 @@ class CacheService {
 
     // In a real implementation, this would check cache size and remove items if needed
     int currentSize = 60 * 1024 * 1024; // 60MB
-    debugPrint('Current cache size: $currentSize bytes, limit: $_maxCacheSize bytes');
+    debugPrint(
+        'Current cache size: $currentSize bytes, limit: $_maxCacheSize bytes');
 
     if (currentSize > _maxCacheSize) {
       // In a real implementation, this would remove least recently used items

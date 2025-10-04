@@ -50,13 +50,13 @@ import '../repositories/auth_repository.dart';
 /// Example usage:
 /// ```dart
 /// final signInUseCase = sl<SignInUseCase>();
-/// 
+///
 /// // Successful sign-in
 /// final result = await signInUseCase(SignInParams(
 ///   email: 'user@example.com',
 ///   password: 'securePassword123',
 /// ));
-/// 
+///
 /// result.fold(
 ///   (failure) {
 ///     switch (failure.runtimeType) {
@@ -112,6 +112,11 @@ class SignInUseCase implements UseCase<UserEntity, SignInParams> {
   /// The method delegates actual authentication to the repository after
   /// performing client-side validation to reduce unnecessary network calls.
   @override
+
+  /// call
+  ///
+  /// @param params
+  /// Returns:
   Future<Either<Failure, UserEntity>> call(SignInParams params) async {
     // Validate email format before making network call
     // This client-side validation prevents unnecessary Firebase API calls
@@ -124,7 +129,8 @@ class SignInUseCase implements UseCase<UserEntity, SignInParams> {
     // Early validation provides immediate feedback to users
     // without waiting for Firebase to reject the request
     if (!_isValidPassword(params.password)) {
-      return Left(ValidationFailure('Password must be at least 6 characters long'));
+      return Left(
+          ValidationFailure('Password must be at least 6 characters long'));
     }
 
     // Normalize email input to handle common user errors
@@ -136,13 +142,24 @@ class SignInUseCase implements UseCase<UserEntity, SignInParams> {
     // Delegate to repository for actual authentication
     // Repository handles network connectivity, Firebase integration,
     // error mapping, and local data caching
-    return await repository.signIn(
+    return repository.signIn(
       email: cleanEmail,
       password: params.password,
     );
   }
 
   /// Validates email format using regular expression.
+  ///
+  /// Uses RFC 5322 compliant pattern to ensure email is properly formatted.
+  /// This client-side validation prevents unnecessary network calls for
+  /// obviously invalid email addresses.
+  ///
+  /// **Examples:**
+  /// - Valid: 'user@example.com', 'test.email+tag@domain.co.uk'
+  /// - Invalid: 'user@', 'invalid.email', '@domain.com'
+
+  /// Validates email format using regular expression.
+  /// Returns:
   ///
   /// Uses RFC 5322 compliant pattern to ensure email is properly formatted.
   /// This client-side validation prevents unnecessary network calls for
@@ -162,8 +179,7 @@ class SignInUseCase implements UseCase<UserEntity, SignInParams> {
     // - Domain part: validates proper domain structure with length limits
     // - TLD: ensures proper top-level domain format
     final emailRegex = RegExp(
-      r'^[a-zA-Z0-9.!#$%&*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$'
-    );
+        r'^[a-zA-Z0-9.!#$%&*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$');
 
     // Trim whitespace and validate against the regex pattern
     // This handles user input errors like leading/trailing spaces
@@ -171,6 +187,22 @@ class SignInUseCase implements UseCase<UserEntity, SignInParams> {
   }
 
   /// Validates password meets minimum security requirements.
+  ///
+  /// Currently enforces minimum length of 6 characters as required by
+  /// Firebase Authentication. Additional complexity requirements may be
+  /// added in future versions.
+  ///
+  /// **Current requirements:**
+  /// - Minimum 6 characters (Firebase requirement)
+  /// - Cannot be empty or only whitespace
+  ///
+  /// **Future considerations:**
+  /// - Mixed case letters
+  /// - Special characters
+  /// - Numeric characters
+
+  /// Validates password meets minimum security requirements.
+  /// Returns:
   ///
   /// Currently enforces minimum length of 6 characters as required by
   /// Firebase Authentication. Additional complexity requirements may be
@@ -251,6 +283,10 @@ class SignInParams {
   /// **Security:** The password is hidden in the string representation
   /// to prevent accidental logging of sensitive information.
   @override
+
+  /// toString
+  ///
+  /// Returns:
   String toString() => 'SignInParams(email: $email, password: [HIDDEN])';
 
   /// Checks equality based on email and password values.
@@ -273,4 +309,3 @@ class SignInParams {
   @override
   int get hashCode => email.hashCode ^ password.hashCode;
 }
-

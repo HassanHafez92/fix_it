@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -49,15 +47,16 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
   bool _isFavorite = false;
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     _init();
@@ -76,15 +75,16 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => context.read<ServiceDetailsBloc>(),
@@ -170,7 +170,10 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                     ..writeln('Book: $shareUrl');
                   if (firstImage != null) buffer.writeln(firstImage);
 
-                  await Share.share(buffer.toString(), subject: service.name);
+                  await SharePlus.instance.share(ShareParams(
+                    text: buffer.toString(),
+                    subject: service.name,
+                  ));
                 } catch (e) {
                   messenger.showSnackBar(
                     const SnackBar(content: Text('Could not share service')),
@@ -251,7 +254,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: theme.primaryColor.withOpacity(0.1),
+                    color: theme.primaryColor.withAlpha((0.1 * 255).round()),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(

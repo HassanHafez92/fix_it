@@ -31,15 +31,16 @@ class _AppSettingsScreenState extends State<AppSettingsScreen> {
   // transitions occur (for example, language changes).
   final List<String> _debugMessages = <String>[];
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Defer loading settings until the first frame so ancestor providers
@@ -63,15 +64,16 @@ class _AppSettingsScreenState extends State<AppSettingsScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return DirectionalityWrapper(
       child: Scaffold(
@@ -511,7 +513,8 @@ class _AppSettingsScreenState extends State<AppSettingsScreen> {
         Switch(
           value: value,
           onChanged: isLoading ? null : onChanged,
-          activeColor: AppTheme.primaryColor,
+          // activeColor deprecated; use activeThumbColor
+          activeThumbColor: AppTheme.primaryColor,
         ),
       ],
     );

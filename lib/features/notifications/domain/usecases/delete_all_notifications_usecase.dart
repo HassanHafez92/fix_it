@@ -33,6 +33,6 @@ class DeleteAllNotificationsUseCase implements UseCase<void, String> {
 
   @override
   Future<Either<Failure, void>> call(String userId) async {
-    return await repository.deleteAllNotifications(userId);
+    return repository.deleteAllNotifications(userId);
   }
 }

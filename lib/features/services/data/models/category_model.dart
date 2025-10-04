@@ -5,6 +5,7 @@ import '../../domain/entities/category_entity.dart';
 part 'category_model.g.dart';
 
 @JsonSerializable()
+
 /// CategoryModel
 ///
 /// Business Rules:

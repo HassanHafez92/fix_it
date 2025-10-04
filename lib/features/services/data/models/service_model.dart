@@ -5,6 +5,7 @@ import '../../domain/entities/service_entity.dart';
 part 'service_model.g.dart';
 
 @JsonSerializable()
+
 /// ServiceModel
 ///
 /// Business Rules:

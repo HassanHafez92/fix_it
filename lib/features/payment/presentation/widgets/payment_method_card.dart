@@ -39,15 +39,16 @@ class PaymentMethodCard extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Card(
       elevation: 2,
@@ -138,7 +139,6 @@ class PaymentMethodCard extends StatelessWidget {
                       color: Colors.grey[600],
                     ),
                   ),
-
                   Text(
                     paymentMethod['cardholderName'] ?? '',
                     style: TextStyle(

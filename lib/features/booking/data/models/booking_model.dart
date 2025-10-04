@@ -5,6 +5,7 @@ import '../../domain/entities/booking_entity.dart';
 part 'booking_model.g.dart';
 
 @JsonSerializable()
+
 /// BookingModel
 ///
 /// Business Rules:

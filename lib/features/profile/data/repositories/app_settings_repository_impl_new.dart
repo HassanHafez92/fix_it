@@ -64,7 +64,8 @@ class AppSettingsRepositoryImpl implements AppSettingsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> updateAppSettings(AppSettingsEntity settings) async {
+  Future<Either<Failure, void>> updateAppSettings(
+      AppSettingsEntity settings) async {
     if (await networkInfo.isConnected) {
       try {
         await remoteDataSource.updateAppSettings(settings);

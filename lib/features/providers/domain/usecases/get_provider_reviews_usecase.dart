@@ -21,7 +21,7 @@ class GetProviderReviewsUseCase
   @override
   Future<Either<Failure, List<ReviewEntity>>> call(
       GetProviderReviewsParams params) async {
-    return await repository.getProviderReviews(params.providerId);
+    return repository.getProviderReviews(params.providerId);
   }
 }
 

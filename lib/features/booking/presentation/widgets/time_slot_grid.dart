@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -41,15 +39,16 @@ class TimeSlotGrid extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -59,7 +58,8 @@ class TimeSlotGrid extends StatelessWidget {
 
     // Group time slots by availability
     final availableSlots = timeSlots.where((slot) => slot.isAvailable).toList();
-    final unavailableSlots = timeSlots.where((slot) => !slot.isAvailable).toList();
+    final unavailableSlots =
+        timeSlots.where((slot) => !slot.isAvailable).toList();
 
     return Card(
       elevation: 2,
@@ -195,7 +195,8 @@ class TimeSlotGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildTimeSlotChip(BuildContext context, TimeSlotEntity slot, bool isAvailable) {
+  Widget _buildTimeSlotChip(
+      BuildContext context, TimeSlotEntity slot, bool isAvailable) {
     final theme = Theme.of(context);
     final isSelected = selectedTimeSlot?.id == slot.id;
 
@@ -246,7 +247,7 @@ class TimeSlotGrid extends StatelessWidget {
                 '+\$${slot.price!.toStringAsFixed(0)}',
                 style: GoogleFonts.cairo(
                   fontSize: 10,
-                  color: textColor.withOpacity(0.8),
+                  color: textColor.withAlpha((0.8 * 255).round()),
                 ),
               ),
             ],
@@ -273,9 +274,10 @@ class TimeSlotGrid extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.primaryColor.withOpacity(0.1),
+        color: theme.primaryColor.withAlpha((0.1 * 255).round()),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: theme.primaryColor.withOpacity(0.3)),
+        border: Border.all(
+            color: theme.primaryColor.withAlpha((0.3 * 255).round())),
       ),
       child: Row(
         children: [

@@ -34,7 +34,7 @@ class SendMessageUseCase implements UseCase<bool, SendMessageParams> {
 
   @override
   Future<Either<Failure, bool>> call(SendMessageParams params) async {
-    return await repository.sendMessage(
+    return repository.sendMessage(
       chatId: params.chatId,
       message: params.message,
       attachmentUrl: params.attachmentUrl,

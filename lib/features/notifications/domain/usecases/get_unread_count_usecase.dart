@@ -33,6 +33,6 @@ class GetUnreadCountUseCase implements UseCase<int, String> {
 
   @override
   Future<Either<Failure, int>> call(String userId) async {
-    return await repository.getUnreadCount(userId);
+    return repository.getUnreadCount(userId);
   }
 }

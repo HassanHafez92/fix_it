@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fix_it/core/theme/app_theme.dart';
@@ -59,34 +57,37 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load chat messages when screen opens. Defer to post-frame to ensure
     // provider is available in the widget tree.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      safeAddEvent<ChatBloc>(context, LoadChatMessagesEvent(chatId: widget.chatId));
+      safeAddEvent<ChatBloc>(
+          context, LoadChatMessagesEvent(chatId: widget.chatId));
     });
   }
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _messageController.dispose();
     _scrollController.dispose();
@@ -94,15 +95,16 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -167,7 +169,7 @@ class _ChatScreenState extends State<ChatScreen> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
+            color: Colors.grey.withAlpha((0.2 * 255).round()),
             spreadRadius: 1,
             blurRadius: 1,
             offset: const Offset(0, -1),
@@ -465,7 +467,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
       // Get position
       final pos = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.high));
       final lat = pos.latitude;
       final lng = pos.longitude;
 
@@ -602,9 +605,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 // Check if parentContext is still valid before using it
                 if (parentContext.mounted) {
                   ScaffoldMessenger.of(parentContext).showSnackBar(
-                  const SnackBar(
-                    content: Text('Chat has been deleted'),
-                  ),
+                    const SnackBar(
+                      content: Text('Chat has been deleted'),
+                    ),
                   );
                 }
 

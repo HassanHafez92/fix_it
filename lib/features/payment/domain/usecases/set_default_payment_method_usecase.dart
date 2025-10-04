@@ -4,16 +4,18 @@ import '../../../../core/usecases/usecase.dart';
 import '../repositories/payment_methods_repository.dart';
 
 /// Use case for setting a default payment method.
-/// 
+///
 /// This use case encapsulates the business logic for setting a payment method
 /// as the default, including validation and business rules.
-class SetDefaultPaymentMethodUseCase implements UseCase<void, SetDefaultPaymentMethodParams> {
+class SetDefaultPaymentMethodUseCase
+    implements UseCase<void, SetDefaultPaymentMethodParams> {
   final PaymentMethodsRepository repository;
 
   SetDefaultPaymentMethodUseCase(this.repository);
 
   @override
-  Future<Either<Failure, void>> call(SetDefaultPaymentMethodParams params) async {
+  Future<Either<Failure, void>> call(
+      SetDefaultPaymentMethodParams params) async {
     // Validate input parameters
     if (params.userId.isEmpty) {
       return Left(ValidationFailure('User ID cannot be empty'));
@@ -24,14 +26,17 @@ class SetDefaultPaymentMethodUseCase implements UseCase<void, SetDefaultPaymentM
     }
 
     // Business rule: Verify that the payment method belongs to the user
-    final userPaymentMethodsResult = await repository.getPaymentMethods(params.userId);
+    final userPaymentMethodsResult =
+        await repository.getPaymentMethods(params.userId);
 
     return userPaymentMethodsResult.fold(
       (failure) => Left(failure),
       (paymentMethods) async {
         // Check if the payment method exists and belongs to the user
         final paymentMethodExists = paymentMethods.any(
-          (method) => method.id == params.paymentMethodId && method.userId == params.userId,
+          (method) =>
+              method.id == params.paymentMethodId &&
+              method.userId == params.userId,
         );
 
         if (!paymentMethodExists) {
@@ -59,7 +64,8 @@ class SetDefaultPaymentMethodUseCase implements UseCase<void, SetDefaultPaymentM
         }
 
         // Set as default through repository
-        return await repository.setDefaultPaymentMethod(params.userId, params.paymentMethodId);
+        return repository.setDefaultPaymentMethod(
+            params.userId, params.paymentMethodId);
       },
     );
   }

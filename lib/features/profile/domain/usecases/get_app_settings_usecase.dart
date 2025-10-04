@@ -34,6 +34,6 @@ class GetAppSettingsUseCase implements UseCase<AppSettingsEntity, NoParams> {
 
   @override
   Future<Either<Failure, AppSettingsEntity>> call(NoParams params) async {
-    return await repository.getAppSettings();
+    return repository.getAppSettings();
   }
 }

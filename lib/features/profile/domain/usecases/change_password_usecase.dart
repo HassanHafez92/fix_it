@@ -34,7 +34,7 @@ class ChangePasswordUseCase implements UseCase<void, ChangePasswordParams> {
 
   @override
   Future<Either<Failure, void>> call(ChangePasswordParams params) async {
-    return await repository.changePassword(params.oldPassword, params.newPassword);
+    return repository.changePassword(params.oldPassword, params.newPassword);
   }
 }
 

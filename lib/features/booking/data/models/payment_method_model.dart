@@ -4,6 +4,7 @@ import 'package:fix_it/features/booking/domain/entities/payment_method_entity.da
 part 'payment_method_model.g.dart';
 
 @JsonSerializable()
+
 /// PaymentMethodModel
 ///
 /// Business Rules:

@@ -3,7 +3,7 @@ import '../../../../core/error/exceptions.dart';
 import '../models/payment_method_model.dart';
 
 /// Remote data source for payment methods using Firebase Firestore.
-/// 
+///
 /// This class handles all the remote operations for payment methods,
 /// including CRUD operations with Firebase Firestore.
 abstract class PaymentMethodsRemoteDataSource {
@@ -14,7 +14,8 @@ abstract class PaymentMethodsRemoteDataSource {
   Future<PaymentMethodModel> addPaymentMethod(PaymentMethodModel paymentMethod);
 
   /// Updates an existing payment method in Firestore
-  Future<PaymentMethodModel> updatePaymentMethod(PaymentMethodModel paymentMethod);
+  Future<PaymentMethodModel> updatePaymentMethod(
+      PaymentMethodModel paymentMethod);
 
   /// Deletes a payment method from Firestore
   Future<void> deletePaymentMethod(String paymentMethodId);
@@ -27,7 +28,8 @@ abstract class PaymentMethodsRemoteDataSource {
 }
 
 /// Implementation of PaymentMethodsRemoteDataSource using Firebase Firestore
-class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSource {
+class PaymentMethodsRemoteDataSourceImpl
+    implements PaymentMethodsRemoteDataSource {
   final FirebaseFirestore firestore;
 
   /// Collection reference for payment methods
@@ -54,14 +56,16 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
         return PaymentMethodModel.fromJson(data);
       }).toList();
     } on FirebaseException catch (e) {
-      throw ServerException(message: 'Failed to fetch payment methods: ${e.message}');
+      throw ServerException(
+          message: 'Failed to fetch payment methods: ${e.message}');
     } catch (e) {
       throw ServerException(message: 'Unexpected error: $e');
     }
   }
 
   @override
-  Future<PaymentMethodModel> addPaymentMethod(PaymentMethodModel paymentMethod) async {
+  Future<PaymentMethodModel> addPaymentMethod(
+      PaymentMethodModel paymentMethod) async {
     try {
       // If this is the first payment method for the user, make it default
       final existingMethods = await getPaymentMethods(paymentMethod.userId);
@@ -80,20 +84,23 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
 
       // If this is set as default, update all other payment methods
       if (paymentMethodData.isDefault) {
-        await _updateOtherPaymentMethodsAsNonDefault(paymentMethod.userId, docRef.id);
+        await _updateOtherPaymentMethodsAsNonDefault(
+            paymentMethod.userId, docRef.id);
       }
 
       // Return the created payment method with the generated ID
       return paymentMethodData.copyWith(id: docRef.id);
     } on FirebaseException catch (e) {
-      throw ServerException(message: 'Failed to add payment method: ${e.message}');
+      throw ServerException(
+          message: 'Failed to add payment method: ${e.message}');
     } catch (e) {
       throw ServerException(message: 'Unexpected error: $e');
     }
   }
 
   @override
-  Future<PaymentMethodModel> updatePaymentMethod(PaymentMethodModel paymentMethod) async {
+  Future<PaymentMethodModel> updatePaymentMethod(
+      PaymentMethodModel paymentMethod) async {
     try {
       final updatedPaymentMethod = paymentMethod.copyWith(
         updatedAt: DateTime.now(),
@@ -106,7 +113,8 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
 
       return updatedPaymentMethod;
     } on FirebaseException catch (e) {
-      throw ServerException(message: 'Failed to update payment method: ${e.message}');
+      throw ServerException(
+          message: 'Failed to update payment method: ${e.message}');
     } catch (e) {
       throw ServerException(message: 'Unexpected error: $e');
     }
@@ -124,14 +132,16 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
         'updatedAt': FieldValue.serverTimestamp(),
       });
     } on FirebaseException catch (e) {
-      throw ServerException(message: 'Failed to delete payment method: ${e.message}');
+      throw ServerException(
+          message: 'Failed to delete payment method: ${e.message}');
     } catch (e) {
       throw ServerException(message: 'Unexpected error: $e');
     }
   }
 
   @override
-  Future<void> setDefaultPaymentMethod(String userId, String paymentMethodId) async {
+  Future<void> setDefaultPaymentMethod(
+      String userId, String paymentMethodId) async {
     try {
       // Start a batch operation to ensure atomicity
       final batch = firestore.batch();
@@ -148,9 +158,8 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
       }
 
       // Set the specified payment method as default
-      final targetPaymentMethodRef = firestore
-          .collection(paymentMethodsCollection)
-          .doc(paymentMethodId);
+      final targetPaymentMethodRef =
+          firestore.collection(paymentMethodsCollection).doc(paymentMethodId);
 
       batch.update(targetPaymentMethodRef, {
         'isDefault': true,
@@ -160,7 +169,8 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
       // Commit the batch
       await batch.commit();
     } on FirebaseException catch (e) {
-      throw ServerException(message: 'Failed to set default payment method: ${e.message}');
+      throw ServerException(
+          message: 'Failed to set default payment method: ${e.message}');
     } catch (e) {
       throw ServerException(message: 'Unexpected error: $e');
     }
@@ -186,14 +196,16 @@ class PaymentMethodsRemoteDataSourceImpl implements PaymentMethodsRemoteDataSour
       data['id'] = doc.id;
       return PaymentMethodModel.fromJson(data);
     } on FirebaseException catch (e) {
-      throw ServerException(message: 'Failed to get default payment method: ${e.message}');
+      throw ServerException(
+          message: 'Failed to get default payment method: ${e.message}');
     } catch (e) {
       throw ServerException(message: 'Unexpected error: $e');
     }
   }
 
   /// Helper method to update other payment methods as non-default
-  Future<void> _updateOtherPaymentMethodsAsNonDefault(String userId, String excludePaymentMethodId) async {
+  Future<void> _updateOtherPaymentMethodsAsNonDefault(
+      String userId, String excludePaymentMethodId) async {
     final batch = firestore.batch();
 
     final userPaymentMethods = await firestore

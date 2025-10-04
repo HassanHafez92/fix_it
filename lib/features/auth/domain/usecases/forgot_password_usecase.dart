@@ -47,11 +47,11 @@ import '../repositories/auth_repository.dart';
 /// Example usage:
 /// ```dart
 /// final forgotPasswordUseCase = sl<ForgotPasswordUseCase>();
-/// 
+///
 /// final result = await forgotPasswordUseCase(ForgotPasswordParams(
 ///   email: 'user@example.com',
 /// ));
-/// 
+///
 /// result.fold(
 ///   (failure) {
 ///     switch (failure.runtimeType) {
@@ -110,6 +110,11 @@ class ForgotPasswordUseCase implements UseCase<void, ForgotPasswordParams> {
   /// The method delegates to the repository which handles actual Firebase
   /// integration and email format validation.
   @override
+
+  /// call
+  ///
+  /// @param params
+  /// Returns:
   Future<Either<Failure, void>> call(ForgotPasswordParams params) async {
     return repository.forgotPassword(email: params.email);
   }
@@ -159,6 +164,10 @@ class ForgotPasswordParams {
   /// The email is included in the string representation as it's not
   /// considered highly sensitive for debugging purposes.
   @override
+
+  /// toString
+  ///
+  /// Returns:
   String toString() => 'ForgotPasswordParams(email: $email)';
 
   /// Checks equality based on email value.
@@ -177,4 +186,3 @@ class ForgotPasswordParams {
   @override
   int get hashCode => email.hashCode;
 }
-

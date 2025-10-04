@@ -75,7 +75,7 @@ import '../repositories/auth_repository.dart';
 /// Example usage:
 /// ```dart
 /// final signUpUseCase = sl<SignUpUseCase>();
-/// 
+///
 /// // Client registration
 /// final clientResult = await signUpUseCase(SignUpParams(
 ///   email: 'client@example.com',
@@ -84,7 +84,7 @@ import '../repositories/auth_repository.dart';
 ///   phoneNumber: '+1234567890',
 ///   userType: 'client',
 /// ));
-/// 
+///
 /// // Provider registration
 /// final providerResult = await signUpUseCase(SignUpParams(
 ///   email: 'provider@example.com',
@@ -94,7 +94,7 @@ import '../repositories/auth_repository.dart';
 ///   userType: 'provider',
 ///   profession: 'plumbing',
 /// ));
-/// 
+///
 /// // Handle registration result
 /// result.fold(
 ///   (failure) {
@@ -178,8 +178,13 @@ class SignUpUseCase implements UseCase<UserEntity, SignUpParams> {
   /// The method delegates to the repository which handles the complex
   /// coordination between Firebase Authentication and Firestore operations.
   @override
+
+  /// call
+  ///
+  /// @param params
+  /// Returns:
   Future<Either<Failure, UserEntity>> call(SignUpParams params) async {
-    return await repository.signUp(
+    return repository.signUp(
       email: params.email,
       password: params.password,
       fullName: params.fullName,
@@ -245,7 +250,7 @@ class SignUpParams extends Equatable {
   /// Determines app functionality and user experience:
   /// - 'client': Can browse and book services
   /// - 'provider': Can offer services and accept bookings
-  /// 
+  ///
   /// This field is immutable after account creation.
   final String userType;
 
@@ -272,7 +277,7 @@ class SignUpParams extends Equatable {
   ///   phoneNumber: '+1234567890',
   ///   userType: 'client',
   /// );
-  /// 
+  ///
   /// // Provider registration
   /// final providerParams = SignUpParams(
   ///   email: 'provider@example.com',
@@ -311,8 +316,11 @@ class SignUpParams extends Equatable {
   /// **Security Note:** The password is excluded from the string representation
   /// to prevent accidental logging of sensitive information.
   @override
+
+  /// toString
+  ///
+  /// Returns:
   String toString() {
     return 'SignUpParams(email: $email, fullName: $fullName, phoneNumber: $phoneNumber, userType: $userType, profession: $profession)';
   }
 }
-

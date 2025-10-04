@@ -96,7 +96,13 @@ class UpdateUserProfileEvent extends UserProfileEvent {
   });
 
   @override
-  List<Object> get props => [fullName ?? '', email ?? '', phoneNumber ?? '', bio ?? '', address ?? ''];
+  List<Object> get props => [
+        fullName ?? '',
+        email ?? '',
+        phoneNumber ?? '',
+        bio ?? '',
+        address ?? ''
+      ];
 }
 
 /// UpdateProfilePictureEvent

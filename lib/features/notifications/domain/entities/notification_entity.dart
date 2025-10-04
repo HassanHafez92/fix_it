@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 /// NotificationEntity
 ///
 /// Business rules:
@@ -9,7 +10,6 @@ import 'package:equatable/equatable.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class NotificationEntity extends Equatable {
   final String id;

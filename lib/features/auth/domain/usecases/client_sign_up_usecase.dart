@@ -33,6 +33,15 @@ class ClientSignUpUseCase extends UseCase<UserEntity, ClientSignUpParams> {
   ClientSignUpUseCase({required this.repository});
 
   @override
+
+  /// Executes the client sign up flow using the provided params.
+  ///
+  /// Parameters:
+  /// - [params]: A [ClientSignUpParams] containing registration data.
+  ///
+  /// Returns:
+  /// A [Future<UserEntity>] which completes with the registered user
+  /// on success. Throws an [Exception] on failure.
   Future<UserEntity> call(ClientSignUpParams params) async {
     try {
       final result = await repository.signUp(
@@ -42,9 +51,10 @@ class ClientSignUpUseCase extends UseCase<UserEntity, ClientSignUpParams> {
         phoneNumber: params.phoneNumber,
         userType: 'client',
       );
-      
+
       return result.fold(
-        (failure) => throw Exception('Failed to sign up as client: ${failure.message}'),
+        (failure) =>
+            throw Exception('Failed to sign up as client: ${failure.message}'),
         (userEntity) => userEntity,
       );
     } catch (e) {

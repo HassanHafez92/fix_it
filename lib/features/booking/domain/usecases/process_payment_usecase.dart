@@ -34,7 +34,7 @@ class ProcessPaymentUseCase implements UseCase<bool, ProcessPaymentParams> {
 
   @override
   Future<Either<Failure, bool>> call(ProcessPaymentParams params) async {
-    return await repository.processPayment(
+    return repository.processPayment(
       bookingId: params.bookingId,
       paymentMethodId: params.paymentMethodId,
       amount: params.amount,

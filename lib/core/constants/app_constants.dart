@@ -24,7 +24,7 @@
 class AppConstants {
   // App Info
   static const String appName = 'Fix It';
-  
+
   // API
   static const String baseUrl = 'https://api.fixit.com/api/v1';
   static const String apiVersion = 'v1';
@@ -71,10 +71,9 @@ class AppConstants {
   static const String paymentMethodCard = 'card';
   static const String paymentMethodWallet = 'wallet';
 
-  
-
   // Regex Patterns
-  static const String emailPattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
+  static const String emailPattern =
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
   static const String phonePattern = r'^[0-9]{10,15}$';
 
   // Animation Durations

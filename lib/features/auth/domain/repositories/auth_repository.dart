@@ -51,15 +51,15 @@ import '../entities/user_entity.dart';
 /// ```dart
 /// class AuthService {
 ///   final AuthRepository _repository;
-///   
+///
 ///   AuthService(this._repository);
-///   
+///
 ///   Future<void> authenticateUser(String email, String password) async {
 ///     final result = await _repository.signIn(
 ///       email: email,
 ///       password: password,
 ///     );
-///     
+///
 ///     result.fold(
 ///       (failure) => handleAuthenticationError(failure),
 ///       (user) => onAuthenticationSuccess(user),
@@ -429,4 +429,3 @@ abstract class AuthRepository {
   /// ```
   Future<bool> isUserLoggedIn();
 }
-

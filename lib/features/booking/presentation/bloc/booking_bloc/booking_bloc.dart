@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +62,9 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     if (state is BookingInitial || state is BookingServiceSelection) {
       emit(BookingServiceSelection(
         service: event.service,
-        providerId: state is BookingInitial ? (state as BookingInitial).providerId : null,
+        providerId: state is BookingInitial
+            ? (state as BookingInitial).providerId
+            : null,
       ));
 
       // Load providers for the selected service
@@ -71,7 +72,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     }
   }
 
-  void _onSelectProvider(SelectProviderEvent event, Emitter<BookingState> emit) {
+  void _onSelectProvider(
+      SelectProviderEvent event, Emitter<BookingState> emit) {
     if (state is BookingServiceSelection) {
       emit(BookingProviderSelection(
         service: (state as BookingServiceSelection).service,
@@ -120,7 +122,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     }
   }
 
-  void _onSelectDateTime(SelectDateTimeEvent event, Emitter<BookingState> emit) {
+  void _onSelectDateTime(
+      SelectDateTimeEvent event, Emitter<BookingState> emit) {
     if (state is BookingDateTimeSelection) {
       final currentState = state as BookingDateTimeSelection;
       emit(BookingAddressSelection(
@@ -213,7 +216,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     }
   }
 
-  void _onUpdatePostalCode(UpdatePostalCodeEvent event, Emitter<BookingState> emit) {
+  void _onUpdatePostalCode(
+      UpdatePostalCodeEvent event, Emitter<BookingState> emit) {
     if (state is BookingAddressSelection) {
       final currentState = state as BookingAddressSelection;
       emit(BookingAddressSelection(
@@ -295,7 +299,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     }
   }
 
-  void _onSelectPaymentMethod(SelectPaymentMethodEvent event, Emitter<BookingState> emit) {
+  void _onSelectPaymentMethod(
+      SelectPaymentMethodEvent event, Emitter<BookingState> emit) {
     if (state is BookingAddressSelection) {
       final currentState = state as BookingAddressSelection;
       emit(BookingPaymentSelection(
@@ -337,7 +342,8 @@ class BookingBloc extends Bloc<BookingEvent, BookingState> {
     }
   }
 
-  void _onConfirmBooking(ConfirmBookingEvent event, Emitter<BookingState> emit) {
+  void _onConfirmBooking(
+      ConfirmBookingEvent event, Emitter<BookingState> emit) {
     if (state is BookingSummary) {
       emit(BookingLoading());
 

@@ -27,12 +27,14 @@ import '../../domain/entities/booking_entity.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// BookingRemoteDataSource
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class BookingRemoteDataSource {
+abstract
+
+    /// BookingRemoteDataSource
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class BookingRemoteDataSource {
   Future<List<TimeSlotModel>> getAvailableTimeSlots({
     required String providerId,
     required DateTime date,

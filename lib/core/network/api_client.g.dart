@@ -248,7 +248,8 @@ class _ApiClient implements ApiClient {
       if (_result.data != null) {
         _value = ReviewModel.fromJson(_result.data!);
       } else {
-        throw Exception('Failed to submit review: No data returned from server');
+        throw Exception(
+            'Failed to submit review: No data returned from server');
       }
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);

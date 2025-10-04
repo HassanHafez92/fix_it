@@ -27,13 +27,14 @@ import '../repositories/notification_repository.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class GetNotificationsUseCase implements UseCase<List<NotificationEntity>, String> {
+class GetNotificationsUseCase
+    implements UseCase<List<NotificationEntity>, String> {
   final NotificationRepository repository;
 
   GetNotificationsUseCase(this.repository);
 
   @override
   Future<Either<Failure, List<NotificationEntity>>> call(String userId) async {
-    return await repository.getNotifications(userId);
+    return repository.getNotifications(userId);
   }
 }

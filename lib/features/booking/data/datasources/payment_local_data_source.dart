@@ -23,12 +23,14 @@ import 'package:fix_it/features/booking/data/models/payment_method_model.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// PaymentLocalDataSource
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class PaymentLocalDataSource {
+abstract
+
+    /// PaymentLocalDataSource
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class PaymentLocalDataSource {
   Future<List<PaymentMethodModel>> getCachedPaymentMethods();
   Future<void> cachePaymentMethods(List<PaymentMethodModel> paymentMethods);
 }
@@ -73,7 +75,8 @@ class PaymentLocalDataSourceImpl implements PaymentLocalDataSource {
   }
 
   @override
-  Future<void> cachePaymentMethods(List<PaymentMethodModel> paymentMethods) async {
+  Future<void> cachePaymentMethods(
+      List<PaymentMethodModel> paymentMethods) async {
     // In a real app, this would save the payment methods to local storage
     // For now, we'll just store them in the in-memory cache
     _cache['payment_methods'] = paymentMethods;

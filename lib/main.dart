@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/di/injection_container.dart' as di;
+import 'l10n/app_localizations.dart';
 import 'core/bloc/locale_bloc.dart';
 import 'core/bloc/theme_cubit.dart';
 import 'core/routes/app_routes.dart';
@@ -16,11 +17,16 @@ import 'core/services/location_service.dart';
 import 'core/services/payment_service.dart';
 import 'core/services/analytics_service.dart';
 import 'core/services/notification_service.dart';
-
 import 'app_config.dart';
-import 'features/auth/presentation/pages/welcome_screen.dart';
 import 'features/auth/presentation/widgets/auth_wrapper.dart';
 import 'firebase_options.dart';
+
+// Define the supported locales list globally or in a scope accessible by both main() and FixItApp
+const List<Locale> _appSupportedLocales = [
+  Locale('en'),
+  Locale('en', 'US'),
+  Locale('ar')
+];
 
 // Simple Bloc observer to help debug Bloc events/state changes at runtime
 /// SimpleBlocObserver
@@ -48,15 +54,16 @@ class SimpleBlocObserver extends BlocObserver {
   /// - (describe return value)
 
   @override
-/// onEvent
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// onEvent
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void onEvent(Bloc bloc, Object? event) {
     super.onEvent(bloc, event);
     print('BLOC EVENT: ${bloc.runtimeType} -> $event');
@@ -73,15 +80,16 @@ class SimpleBlocObserver extends BlocObserver {
   /// - (describe return value)
 
   @override
-/// onChange
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// onChange
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void onChange(BlocBase bloc, Change change) {
     super.onChange(bloc, change);
     print('BLOC CHANGE: ${bloc.runtimeType} -> $change');
@@ -98,15 +106,16 @@ class SimpleBlocObserver extends BlocObserver {
   /// - (describe return value)
 
   @override
-/// onTransition
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// onTransition
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void onTransition(Bloc bloc, Transition transition) {
     super.onTransition(bloc, transition);
     print('BLOC TRANSITION: ${bloc.runtimeType} -> $transition');
@@ -194,13 +203,13 @@ Future<void> main() async {
   // Launch the main application wrapped with EasyLocalization
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('en', 'US'), Locale('ar')],
+      supportedLocales: _appSupportedLocales,
       path: 'assets/translations',
       fallbackLocale: const Locale('en', 'US'),
       assetLoader: RootBundleAssetLoader(),
       saveLocale: false,
       useOnlyLangCode: true,
-      startLocale: Locale('en'),
+      startLocale: const Locale('en', 'US'), // MODIFIED HERE
       child: const FixItApp(),
     ),
   );
@@ -324,15 +333,16 @@ class FixItApp extends StatelessWidget {
   /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
@@ -371,6 +381,7 @@ class FixItApp extends StatelessWidget {
             // Provides localized text for Material Design components
             // using easy_localization for all translations
             localizationsDelegates: [
+              AppLocalizations.delegate,
               ...EasyLocalization.of(context)!.delegates,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
@@ -379,7 +390,7 @@ class FixItApp extends StatelessWidget {
 
             // Supported locales for the application
             // Supports multiple languages for international users
-            supportedLocales: EasyLocalization.of(context)!.supportedLocales,
+            supportedLocales: _appSupportedLocales,
 
             // Use EasyLocalization's locale
             locale: EasyLocalization.of(context)!.locale,

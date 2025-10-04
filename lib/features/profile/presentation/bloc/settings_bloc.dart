@@ -6,6 +6,7 @@ import '../../domain/entities/app_settings_entity.dart';
 import '../../../../core/usecases/usecase.dart';
 import 'settings_event.dart';
 import 'settings_state.dart';
+
 /// SettingsBloc
 ///
 /// Business rules:
@@ -16,7 +17,6 @@ import 'settings_state.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
 
 class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   final GetAppSettingsUseCase getAppSettings;

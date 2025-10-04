@@ -27,13 +27,15 @@ import 'package:fix_it/features/booking/domain/repositories/payment_repository.d
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class GetPaymentMethodsUseCase implements UseCase<List<PaymentMethodEntity>, NoParams> {
+class GetPaymentMethodsUseCase
+    implements UseCase<List<PaymentMethodEntity>, NoParams> {
   final PaymentRepository repository;
 
   GetPaymentMethodsUseCase(this.repository);
 
   @override
-  Future<Either<Failure, List<PaymentMethodEntity>>> call(NoParams params) async {
-    return await repository.getPaymentMethods();
+  Future<Either<Failure, List<PaymentMethodEntity>>> call(
+      NoParams params) async {
+    return repository.getPaymentMethods();
   }
 }

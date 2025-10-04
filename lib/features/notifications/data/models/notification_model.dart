@@ -1,4 +1,5 @@
 import '../../domain/entities/notification_entity.dart';
+
 /// NotificationModel
 ///
 /// Business Rules:

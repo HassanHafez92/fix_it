@@ -6,6 +6,7 @@ import 'package:fix_it/l10n/app_localizations.dart';
 
 import '../../domain/entities/notification_entity.dart';
 import 'notification_helper.dart';
+
 /// NotificationFilterChips
 ///
 /// Business rules:
@@ -26,8 +27,6 @@ import 'notification_helper.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class NotificationFilterChips extends StatelessWidget {
   final NotificationType? selectedFilter;
@@ -40,27 +39,28 @@ class NotificationFilterChips extends StatelessWidget {
     required this.onFilterChanged,
     required this.notificationCounts,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -85,7 +85,7 @@ class NotificationFilterChips extends StatelessWidget {
           // Individual type chips
           ...NotificationType.values.where((type) {
             return notificationCounts.containsKey(type) &&
-                   notificationCounts[type]! > 0;
+                notificationCounts[type]! > 0;
           }).map((type) {
             return Padding(
               padding: const EdgeInsets.only(left: 8),
@@ -149,27 +149,28 @@ class _FilterChip extends StatelessWidget {
     required this.onTap,
     required this.color,
   });
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
@@ -180,10 +181,10 @@ class _FilterChip extends StatelessWidget {
           vertical: 8,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? color : color.withOpacity(0.1),
+          color: isSelected ? color : color.withAlpha((0.1 * 255).round()),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? color : color.withOpacity(0.3),
+            color: isSelected ? color : color.withAlpha((0.3 * 255).round()),
             width: 1,
           ),
         ),
@@ -206,9 +207,9 @@ class _FilterChip extends StatelessWidget {
                   vertical: 2,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected 
-                      ? Colors.white.withOpacity(0.2)
-                      : color.withOpacity(0.2),
+                  color: isSelected
+                      ? Colors.white.withAlpha((0.2 * 255).round())
+                      : color.withAlpha((0.2 * 255).round()),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(

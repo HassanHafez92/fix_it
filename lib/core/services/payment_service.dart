@@ -27,12 +27,14 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// PaymentService
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class PaymentService {
+abstract
+
+    /// PaymentService
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class PaymentService {
   Future<void> initialize();
   Future<PaymentMethodResponse> createPaymentMethod({
     required String cardNumber,
@@ -61,12 +63,14 @@ class AdapterPaymentMethod {
 }
 
 /// Adapter interface to make flutter_stripe usage testable.
-abstract/// StripeAdapter
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class StripeAdapter {
+abstract
+
+    /// StripeAdapter
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class StripeAdapter {
   Future<void> applySettings();
   Future<AdapterPaymentMethod> createPaymentMethod(
       {required PaymentMethodParams params});

@@ -1,4 +1,3 @@
-
 /// Entity for pagination information
 class PaginationEntity {
   final int currentPage;

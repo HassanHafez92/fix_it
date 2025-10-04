@@ -14,6 +14,7 @@ import '../widgets/notification_card.dart';
 import '../widgets/notification_filter_chips.dart';
 import '../widgets/empty_notifications.dart';
 import '../../domain/entities/notification_entity.dart';
+
 /// NotificationsScreen
 ///
 /// Business rules:
@@ -34,8 +35,6 @@ import '../../domain/entities/notification_entity.dart';
 ///
 /// Error scenarios:
 /// - Describe common error conditions and how they are handled.
-
-
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -46,54 +45,56 @@ class NotificationsScreen extends StatefulWidget {
 
 class _NotificationsScreenState extends State<NotificationsScreen> {
   NotificationType? selectedFilter;
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       safeAddEvent<NotificationsBloc>(context, LoadNotifications());
     });
   }
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
 
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
@@ -128,8 +129,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   icon: const Icon(Icons.more_vert, color: Colors.white),
                   onSelected: (value) {
                     switch (value) {
-                        case 'mark_all_read':
-                        safeAddEvent<NotificationsBloc>(context, MarkAllAsRead());
+                      case 'mark_all_read':
+                        safeAddEvent<NotificationsBloc>(
+                            context, MarkAllAsRead());
                         break;
                       case 'delete_all':
                         _showDeleteAllDialog(context);
@@ -205,7 +207,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   const SizedBox(height: 24),
                   ElevatedButton(
                     onPressed: () {
-                      safeAddEvent<NotificationsBloc>(context, LoadNotifications());
+                      safeAddEvent<NotificationsBloc>(
+                          context, LoadNotifications());
                     },
                     child: Text(
                       l10n.retry,
@@ -249,7 +252,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () async {
-                      safeAddEvent<NotificationsBloc>(context, LoadNotifications());
+                      safeAddEvent<NotificationsBloc>(
+                          context, LoadNotifications());
                     },
                     child: ListView.builder(
                       padding: const EdgeInsets.all(16),
@@ -298,7 +302,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       BuildContext context, NotificationEntity notification) {
     // Mark as read if not already read
     if (!notification.isRead) {
-      safeAddEvent<NotificationsBloc>(context, MarkNotificationAsRead(notification.id));
+      safeAddEvent<NotificationsBloc>(
+          context, MarkNotificationAsRead(notification.id));
     }
 
     // Navigate based on notification type and target data
@@ -406,10 +411,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
-              safeAddEvent<NotificationsBloc>(context, DeleteNotification(notification.id));
+              safeAddEvent<NotificationsBloc>(
+                  context, DeleteNotification(notification.id));
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            child: Text(l10n.delete, style: GoogleFonts.cairo(color: Colors.white)),
+            child: Text(l10n.delete,
+                style: GoogleFonts.cairo(color: Colors.white)),
           ),
         ],
       ),
@@ -436,11 +443,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
-              safeAddEvent<NotificationsBloc>(context, DeleteAllNotifications());
+              safeAddEvent<NotificationsBloc>(
+                  context, DeleteAllNotifications());
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            child:
-                Text(l10n.deleteAll, style: GoogleFonts.cairo(color: Colors.white)),
+            child: Text(l10n.deleteAll,
+                style: GoogleFonts.cairo(color: Colors.white)),
           ),
         ],
       ),

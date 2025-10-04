@@ -38,7 +38,7 @@ class ClientConfirmCompletionUseCase
   @override
   Future<Either<Failure, BookingEntity>> call(
       ClientConfirmCompletionParams params) async {
-    return await repository.clientConfirmCompletion(
+    return repository.clientConfirmCompletion(
       bookingId: params.bookingId,
     );
   }

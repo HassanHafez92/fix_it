@@ -75,7 +75,7 @@ class ServiceRemoteDataSourceImpl implements ServiceRemoteDataSource {
 
   @override
   Future<List<ServiceModel>> getServices() async {
-    return await apiClient.getServices(null);
+    return apiClient.getServices(null);
   }
 
   @override
@@ -108,7 +108,7 @@ class ServiceRemoteDataSourceImpl implements ServiceRemoteDataSource {
 
   @override
   Future<List<ServiceModel>> getServicesByCategory(String categoryId) async {
-    return await apiClient.getServices(categoryId);
+    return apiClient.getServices(categoryId);
   }
 
   @override
@@ -142,14 +142,14 @@ class ServiceRemoteDataSourceImpl implements ServiceRemoteDataSource {
 
   @override
   Future<ServiceModel> getServiceDetails(String serviceId) async {
-    return await apiClient.getServiceDetails(serviceId);
+    return apiClient.getServiceDetails(serviceId);
   }
 
   @override
   Future<List<ServiceModel>> searchServices(String query) async {
     // Note: This would need to be added to the API client
     // For now, we'll use the existing getServices method
-    return await apiClient.getServices(null);
+    return apiClient.getServices(null);
   }
 
   @override

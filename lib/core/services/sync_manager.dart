@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:isolate';
 import 'package:flutter/foundation.dart';
@@ -25,9 +24,9 @@ class SyncManager {
     required ServiceRepositoryImpl serviceRepository,
     required AuthLocalDataSource authLocalDataSource,
     required BookingRepositoryImpl bookingRepository,
-  }) : _networkInfo = networkInfo,
-       _serviceRepository = serviceRepository,
-       _bookingRepository = bookingRepository;
+  })  : _networkInfo = networkInfo,
+        _serviceRepository = serviceRepository,
+        _bookingRepository = bookingRepository;
 
   /// Initialize the sync manager
   Future<void> initialize() async {
@@ -35,7 +34,8 @@ class SyncManager {
     debugPrint('Initializing sync manager');
 
     // Register periodic sync task
-    debugPrint('Registered periodic sync task with interval: $_syncIntervalMinutes minutes');
+    debugPrint(
+        'Registered periodic sync task with interval: $_syncIntervalMinutes minutes');
 
     // Initialize background service for Android
     debugPrint('Initialized background service for Android');
@@ -50,8 +50,6 @@ class SyncManager {
     // Run sync in isolate to prevent UI jank
     await Isolate.run(_runSync);
   }
-
-
 
   /// Background service callback for Android
   @pragma('vm:entry-point')

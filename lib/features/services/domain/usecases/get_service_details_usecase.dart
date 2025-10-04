@@ -29,14 +29,16 @@ import '../repositories/service_repository.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class GetServiceDetailsUseCase implements UseCase<ServiceEntity, GetServiceDetailsParams> {
+class GetServiceDetailsUseCase
+    implements UseCase<ServiceEntity, GetServiceDetailsParams> {
   final ServiceRepository repository;
 
   GetServiceDetailsUseCase(this.repository);
 
   @override
-  Future<Either<Failure, ServiceEntity>> call(GetServiceDetailsParams params) async {
-    return await repository.getServiceDetails(params.serviceId);
+  Future<Either<Failure, ServiceEntity>> call(
+      GetServiceDetailsParams params) async {
+    return repository.getServiceDetails(params.serviceId);
   }
 }
 

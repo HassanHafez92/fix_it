@@ -60,15 +60,16 @@ class BookingSummaryCard extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -208,7 +209,8 @@ class BookingSummaryCard extends StatelessWidget {
               if (selectedDate != null) ...[
                 Row(
                   children: [
-                    Icon(Icons.calendar_today, color: Colors.purple[700], size: 18),
+                    Icon(Icons.calendar_today,
+                        color: Colors.purple[700], size: 18),
                     const SizedBox(width: 8),
                     Text(
                       DateFormat('EEEE, MMM dd, yyyy').format(selectedDate!),
@@ -225,7 +227,8 @@ class BookingSummaryCard extends StatelessWidget {
               if (selectedTimeSlot != null) ...[
                 Row(
                   children: [
-                    Icon(Icons.access_time, color: Colors.purple[700], size: 18),
+                    Icon(Icons.access_time,
+                        color: Colors.purple[700], size: 18),
                     const SizedBox(width: 8),
                     Text(
                       '${selectedTimeSlot!.startTime} - ${selectedTimeSlot!.endTime}',
@@ -238,7 +241,8 @@ class BookingSummaryCard extends StatelessWidget {
                     if (selectedTimeSlot!.isUrgentSlot) ...[
                       const SizedBox(width: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
                           color: Colors.orange,
                           borderRadius: BorderRadius.circular(4),
@@ -383,14 +387,16 @@ class BookingSummaryCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: theme.primaryColor.withOpacity(0.05),
+            color: theme.primaryColor.withAlpha((0.05 * 255).round()),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: theme.primaryColor.withOpacity(0.2)),
+            border: Border.all(
+                color: theme.primaryColor.withAlpha((0.2 * 255).round())),
           ),
           child: Column(
             children: [
               _buildPriceRow('Service Fee', basePrice),
-              if (urgent > 0) _buildPriceRow('Urgent Fee', urgent, isUrgent: true),
+              if (urgent > 0)
+                _buildPriceRow('Urgent Fee', urgent, isUrgent: true),
               _buildPriceRow('Taxes', tax),
               _buildPriceRow('Platform Fee', platform),
               const Divider(thickness: 1),
@@ -419,7 +425,8 @@ class BookingSummaryCard extends StatelessWidget {
     );
   }
 
-  Widget _buildPriceRow(String label, double amount, {bool isTotal = false, bool isUrgent = false, ThemeData? theme}) {
+  Widget _buildPriceRow(String label, double amount,
+      {bool isTotal = false, bool isUrgent = false, ThemeData? theme}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -430,7 +437,9 @@ class BookingSummaryCard extends StatelessWidget {
             style: GoogleFonts.cairo(
               fontSize: isTotal ? 16 : 14,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
-              color: isUrgent ? Colors.orange[700] : (isTotal ? theme?.primaryColor : Colors.grey[700]),
+              color: isUrgent
+                  ? Colors.orange[700]
+                  : (isTotal ? theme?.primaryColor : Colors.grey[700]),
             ),
           ),
           Text(
@@ -438,7 +447,9 @@ class BookingSummaryCard extends StatelessWidget {
             style: GoogleFonts.cairo(
               fontSize: isTotal ? 16 : 14,
               fontWeight: isTotal ? FontWeight.bold : FontWeight.w600,
-              color: isUrgent ? Colors.orange[700] : (isTotal ? theme?.primaryColor : Colors.grey[800]),
+              color: isUrgent
+                  ? Colors.orange[700]
+                  : (isTotal ? theme?.primaryColor : Colors.grey[800]),
             ),
           ),
         ],

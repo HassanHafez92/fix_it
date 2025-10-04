@@ -4,6 +4,7 @@ import 'package:fix_it/features/chat/domain/entities/message_entity.dart';
 part 'message_model.g.dart';
 
 @JsonSerializable()
+
 /// MessageModel
 ///
 /// Business Rules:

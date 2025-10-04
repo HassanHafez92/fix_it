@@ -211,6 +211,14 @@ class AppTheme {
           color: dividerColor,
           thickness: 1,
         ),
+        popupMenuTheme: PopupMenuThemeData(
+          color: surfaceColor,
+          textStyle: bodyMedium.copyWith(color: textColorPrimary),
+          elevation: 4,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
         scaffoldBackgroundColor: backgroundColor,
       );
 
@@ -236,4 +244,6 @@ class AppTheme {
           labelSmall: labelSmall.copyWith(color: Colors.white60),
         ),
       );
+  // Ensure popup menus are visible in dark theme as well
+  // (separate PopupMenuTheme for dark mode keeps contrast readable)
 }

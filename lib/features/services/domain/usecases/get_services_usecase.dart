@@ -35,6 +35,6 @@ class GetServicesUseCase implements UseCase<List<ServiceEntity>, void> {
 
   @override
   Future<Either<Failure, List<ServiceEntity>>> call(void params) async {
-    return await repository.getServices();
+    return repository.getServices();
   }
 }

@@ -187,7 +187,8 @@ class AboutLoaded extends AboutState {
   });
 
   @override
-  List<Object?> get props => [appVersion, appDescription, mission, teamMembers, contactInfo];
+  List<Object?> get props =>
+      [appVersion, appDescription, mission, teamMembers, contactInfo];
 }
 
 /// AboutError

@@ -23,12 +23,14 @@ part of 'user_type_selection_bloc.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// UserTypeSelectionEvent
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class UserTypeSelectionEvent extends Equatable {
+abstract
+
+    /// UserTypeSelectionEvent
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class UserTypeSelectionEvent extends Equatable {
   const UserTypeSelectionEvent();
 
   @override

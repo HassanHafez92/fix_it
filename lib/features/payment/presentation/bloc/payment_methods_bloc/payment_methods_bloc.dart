@@ -27,7 +27,8 @@ part 'payment_methods_state.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-class PaymentMethodsBloc extends Bloc<PaymentMethodsEvent, PaymentMethodsState> {
+class PaymentMethodsBloc
+    extends Bloc<PaymentMethodsEvent, PaymentMethodsState> {
   PaymentMethodsBloc() : super(PaymentMethodsInitial()) {
     on<LoadPaymentMethodsEvent>(_onLoadPaymentMethods);
     on<AddPaymentMethodEvent>(_onAddPaymentMethod);
@@ -96,7 +97,10 @@ class PaymentMethodsBloc extends Bloc<PaymentMethodsEvent, PaymentMethodsState> 
           'isDefault': currentState.paymentMethods.isEmpty,
         };
 
-        final updatedPaymentMethods = [...currentState.paymentMethods, newPaymentMethod];
+        final updatedPaymentMethods = [
+          ...currentState.paymentMethods,
+          newPaymentMethod
+        ];
 
         final defaultPaymentMethod = updatedPaymentMethods.firstWhere(
           (method) => method['isDefault'] == true,

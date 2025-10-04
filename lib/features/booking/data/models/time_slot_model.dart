@@ -5,6 +5,7 @@ import '../../domain/entities/time_slot_entity.dart';
 part 'time_slot_model.g.dart';
 
 @JsonSerializable()
+
 /// TimeSlotModel
 ///
 /// Business Rules:

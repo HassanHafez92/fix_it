@@ -143,7 +143,8 @@ class BookingProviderSelection extends BookingState {
   });
 
   @override
-  List<Object?> get props => [service, provider, providers, selectedDate, selectedTime];
+  List<Object?> get props =>
+      [service, provider, providers, selectedDate, selectedTime];
 }
 
 /// BookingDateTimeSelection
@@ -230,14 +231,14 @@ class BookingAddressSelection extends BookingState {
 
   @override
   List<Object?> get props => [
-    service,
-    provider,
-    dateTime,
-    address,
-    city,
-    postalCode,
-    notes,
-  ];
+        service,
+        provider,
+        dateTime,
+        address,
+        city,
+        postalCode,
+        notes,
+      ];
 }
 
 /// BookingPaymentSelection
@@ -288,16 +289,16 @@ class BookingPaymentSelection extends BookingState {
 
   @override
   List<Object?> get props => [
-    service,
-    provider,
-    dateTime,
-    address,
-    city,
-    postalCode,
-    notes,
-    paymentMethods,
-    selectedPaymentMethod,
-  ];
+        service,
+        provider,
+        dateTime,
+        address,
+        city,
+        postalCode,
+        notes,
+        paymentMethods,
+        selectedPaymentMethod,
+      ];
 }
 
 /// BookingSummary
@@ -348,16 +349,16 @@ class BookingSummary extends BookingState {
 
   @override
   List<Object?> get props => [
-    service,
-    provider,
-    dateTime,
-    address,
-    city,
-    postalCode,
-    notes,
-    paymentMethods,
-    selectedPaymentMethod,
-  ];
+        service,
+        provider,
+        dateTime,
+        address,
+        city,
+        postalCode,
+        notes,
+        paymentMethods,
+        selectedPaymentMethod,
+      ];
 }
 
 /// BookingLoading

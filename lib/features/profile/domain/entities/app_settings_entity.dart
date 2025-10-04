@@ -55,9 +55,12 @@ class AppSettingsEntity extends Equatable {
     return AppSettingsEntity(
       language: language ?? this.language,
       currency: currency ?? this.currency,
-      pushNotificationsEnabled: pushNotificationsEnabled ?? this.pushNotificationsEnabled,
-      emailNotificationsEnabled: emailNotificationsEnabled ?? this.emailNotificationsEnabled,
-      locationServicesEnabled: locationServicesEnabled ?? this.locationServicesEnabled,
+      pushNotificationsEnabled:
+          pushNotificationsEnabled ?? this.pushNotificationsEnabled,
+      emailNotificationsEnabled:
+          emailNotificationsEnabled ?? this.emailNotificationsEnabled,
+      locationServicesEnabled:
+          locationServicesEnabled ?? this.locationServicesEnabled,
       dataSharingEnabled: dataSharingEnabled ?? this.dataSharingEnabled,
       theme: theme ?? this.theme,
     );
@@ -82,10 +85,10 @@ class AppSettingsEntity extends Equatable {
   /// Creates an entity from a JSON string
   factory AppSettingsEntity.fromJson(String jsonString) {
     try {
-      final Map<String, dynamic> json = jsonString.isNotEmpty 
-          ? Map<String, dynamic>.from(jsonDecode(jsonString)) 
+      final Map<String, dynamic> json = jsonString.isNotEmpty
+          ? Map<String, dynamic>.from(jsonDecode(jsonString))
           : <String, dynamic>{};
-      
+
       return AppSettingsEntity(
         language: json['language'] ?? 'ar',
         currency: json['currency'] ?? 'SAR',

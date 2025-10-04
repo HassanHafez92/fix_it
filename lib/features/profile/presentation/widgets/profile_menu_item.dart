@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
 /// ProfileMenuItem
 ///
 /// Business Rules:
@@ -46,15 +45,16 @@ class ProfileMenuItem extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -78,9 +78,7 @@ class ProfileMenuItem extends StatelessWidget {
                 size: 20,
               ),
             ),
-
             const SizedBox(width: 16),
-
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,12 +102,12 @@ class ProfileMenuItem extends StatelessWidget {
                 ],
               ),
             ),
-
-            trailing ?? Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: const Color(0xFF718096),
-            ),
+            trailing ??
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: const Color(0xFF718096),
+                ),
           ],
         ),
       ),

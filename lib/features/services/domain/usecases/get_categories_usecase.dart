@@ -35,6 +35,6 @@ class GetCategoriesUseCase implements UseCase<List<CategoryEntity>, NoParams> {
 
   @override
   Future<Either<Failure, List<CategoryEntity>>> call(NoParams params) async {
-    return await repository.getCategories();
+    return repository.getCategories();
   }
 }

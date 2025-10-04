@@ -140,7 +140,7 @@ class UserEntity extends Equatable {
   /// URL to the user's profile picture stored in Firebase Storage.
   ///
   /// **Optional for all users**
-  /// 
+  ///
   /// When provided, should be a valid HTTPS URL pointing to:
   /// - Firebase Storage object for uploaded images
   /// - Gravatar URL for email-based avatars
@@ -157,7 +157,7 @@ class UserEntity extends Equatable {
   /// Firebase Authentication token for API requests.
   ///
   /// **Typically managed automatically by Firebase SDK**
-  /// 
+  ///
   /// This token is used for:
   /// - Authenticating API requests to backend services
   /// - Validating user permissions in Firestore security rules
@@ -232,6 +232,30 @@ class UserEntity extends Equatable {
   ///   updatedAt: DateTime.now(),
   /// );
   /// ```
+
+  /// Creates a copy of this [UserEntity] with the given fields replaced.
+  /// @param email
+  /// @param profession
+  /// @param profilePictureUrl
+  /// @param token
+  /// Returns:
+  ///
+  /// This method is commonly used for:
+  /// - Updating user profile information
+  /// - Adding profile pictures after registration
+  /// - Modifying contact information
+  /// - Updating last modified timestamp
+  ///
+  /// **Note:** [id], [userType], and [createdAt] should typically not be changed.
+  ///
+  /// Example:
+  /// ```dart
+  /// final updatedUser = existingUser.copyWith(
+  ///   fullName: 'New Full Name',
+  ///   phoneNumber: '+1987654321',
+  ///   updatedAt: DateTime.now(),
+  /// );
+  /// ```
   UserEntity copyWith({
     String? id,
     String? email,
@@ -277,11 +301,14 @@ class UserEntity extends Equatable {
   /// - Phone number is provided for providers
   /// - Valid profession for providers
   bool get hasCompleteProfile {
+    /// if
+    ///
+    /// @param isProvider
     if (isProvider) {
-      return phoneNumber != null && 
-             phoneNumber!.isNotEmpty && 
-             profession != null && 
-             profession!.isNotEmpty;
+      return phoneNumber != null &&
+          phoneNumber!.isNotEmpty &&
+          profession != null &&
+          profession!.isNotEmpty;
     }
     return true; // Clients only need basic information
   }
@@ -290,6 +317,8 @@ class UserEntity extends Equatable {
   ///
   /// Uses the full name, or falls back to email username if name is empty.
   String get displayName {
+    /// if
+    ///
     if (fullName.isNotEmpty) {
       return fullName;
     }
@@ -302,8 +331,13 @@ class UserEntity extends Equatable {
   /// Extracts first letter of each word in the full name.
   /// Returns first two characters of email if name is not available.
   String get initials {
+    /// if
+    ///
     if (fullName.isNotEmpty) {
       final parts = fullName.trim().split(' ');
+
+      /// if
+      ///
       if (parts.length >= 2) {
         return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
       }
@@ -327,9 +361,14 @@ class UserEntity extends Equatable {
       ];
 
   @override
+
+  /// toString
+  /// Returns a short string representation of the user entity.
+  ///
+  /// This is primarily intended for debugging and logging. It intentionally
+  /// omits sensitive fields such as [token]. There are no parameters.
   String toString() {
     return 'UserEntity(id: $id, email: $email, fullName: $fullName, '
-           'userType: $userType, profession: $profession)';
+        'userType: $userType, profession: $profession)';
   }
 }
-

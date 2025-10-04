@@ -67,17 +67,17 @@ import '../repositories/auth_repository.dart';
 /// Example usage:
 /// ```dart
 /// final signOutUseCase = sl<SignOutUseCase>();
-/// 
+///
 /// // Standard sign-out flow
 /// void handleSignOut() async {
 ///   // Show loading indicator
 ///   showLoadingDialog();
-///   
+///
 ///   final result = await signOutUseCase(NoParams());
-///   
+///
 ///   // Hide loading indicator
 ///   hideLoadingDialog();
-///   
+///
 ///   result.fold(
 ///     (failure) {
 ///       // Log warning but don't show error to user
@@ -92,7 +92,7 @@ import '../repositories/auth_repository.dart';
 ///     },
 ///   );
 /// }
-/// 
+///
 /// // Emergency sign-out (e.g., security breach detected)
 /// void emergencySignOut() async {
 ///   await signOutUseCase(NoParams());
@@ -100,7 +100,7 @@ import '../repositories/auth_repository.dart';
 ///   navigateToWelcomeScreen();
 ///   showSecurityAlert('Session terminated for security reasons');
 /// }
-/// 
+///
 /// // Sign-out with confirmation dialog
 /// void signOutWithConfirmation() {
 ///   showConfirmationDialog(
@@ -163,7 +163,6 @@ class SignOutUseCase implements UseCase<void, NoParams> {
   /// coordination of Firebase sign-out and local cleanup operations.
   @override
   Future<Either<Failure, void>> call(NoParams params) async {
-    return await repository.signOut();
+    return repository.signOut();
   }
 }
-

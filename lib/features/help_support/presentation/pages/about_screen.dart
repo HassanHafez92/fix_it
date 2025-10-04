@@ -4,7 +4,6 @@ import 'package:fix_it/core/utils/bloc_utils.dart';
 import 'package:fix_it/core/theme/app_theme.dart';
 import 'package:fix_it/features/help_support/presentation/bloc/about_bloc/about_bloc.dart';
 
-
 /// AboutScreen
 ///
 /// Business Rules:
@@ -32,15 +31,16 @@ class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -101,9 +101,7 @@ class AboutScreen extends StatelessWidget {
                     color: Colors.white,
                   ),
                 ),
-
                 const SizedBox(height: 16),
-
                 const Text(
                   'Fix It',
                   style: TextStyle(
@@ -112,9 +110,7 @@ class AboutScreen extends StatelessWidget {
                     color: AppTheme.primaryColor,
                   ),
                 ),
-
                 const SizedBox(height: 8),
-
                 Text(
                   'Version ${state.appVersion ?? '1.0.0'}',
                   style: TextStyle(
@@ -145,11 +141,10 @@ class AboutScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 16),
-
                   Text(
-                    state.appDescription ?? 'Fix It is your one-stop solution for all home repair and maintenance needs. We connect you with skilled technicians who can fix anything from a leaky faucet to a broken appliance.',
+                    state.appDescription ??
+                        'Fix It is your one-stop solution for all home repair and maintenance needs. We connect you with skilled technicians who can fix anything from a leaky faucet to a broken appliance.',
                     style: const TextStyle(
                       fontSize: 16,
                       height: 1.5,
@@ -179,11 +174,10 @@ class AboutScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 16),
-
                   Text(
-                    state.mission ?? 'To make home repairs and maintenance easy, accessible, and affordable for everyone by connecting customers with qualified service providers.',
+                    state.mission ??
+                        'To make home repairs and maintenance easy, accessible, and affordable for everyone by connecting customers with qualified service providers.',
                     style: const TextStyle(
                       fontSize: 16,
                       height: 1.5,
@@ -213,10 +207,9 @@ class AboutScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 16),
-
-                  if (state.teamMembers != null && state.teamMembers!.isNotEmpty)
+                  if (state.teamMembers != null &&
+                      state.teamMembers!.isNotEmpty)
                     ...state.teamMembers!.map((member) {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 12.0),
@@ -230,9 +223,7 @@ class AboutScreen extends StatelessWidget {
                                 color: Colors.grey,
                               ),
                             ),
-
                             const SizedBox(width: 16),
-
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -244,9 +235,7 @@ class AboutScreen extends StatelessWidget {
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-
                                   const SizedBox(height: 4),
-
                                   Text(
                                     member.role,
                                     style: TextStyle(
@@ -293,30 +282,25 @@ class AboutScreen extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 16),
-
                   if (state.contactInfo != null) ...[
                     _buildContactItem(
                       icon: Icons.email,
                       title: 'Email',
                       value: state.contactInfo!.email ?? 'support@fixit.com',
                     ),
-
                     const SizedBox(height: 12),
-
                     _buildContactItem(
                       icon: Icons.phone,
                       title: 'Phone',
                       value: state.contactInfo!.phone ?? '+1 (555) 123-4567',
                     ),
-
                     const SizedBox(height: 12),
-
                     _buildContactItem(
                       icon: Icons.location_on,
                       title: 'Address',
-                      value: state.contactInfo!.address ?? '123 Main St, City, Country',
+                      value: state.contactInfo!.address ??
+                          '123 Main St, City, Country',
                     ),
                   ] else
                     const Text(
@@ -367,9 +351,7 @@ class AboutScreen extends StatelessWidget {
             color: AppTheme.primaryColor,
           ),
         ),
-
         const SizedBox(width: 16),
-
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,9 +363,7 @@ class AboutScreen extends StatelessWidget {
                   color: Colors.grey,
                 ),
               ),
-
               const SizedBox(height: 2),
-
               Text(
                 value,
                 style: const TextStyle(

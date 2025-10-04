@@ -32,15 +32,16 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
   String _searchQuery = '';
 
   @override
-/// initState
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// initState
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void initState() {
     super.initState();
     // Load chat list
@@ -50,30 +51,32 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
   }
 
   @override
-/// dispose
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// dispose
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   void dispose() {
     _searchController.dispose();
     super.dispose();
   }
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -106,7 +109,7 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
       backgroundColor: Colors.white,
       elevation: 0,
       title: Text(
-        AppLocalizations.of(context)!.messages,
+        AppLocalizations.of(context)?.messages ?? 'Messages',
         style: GoogleFonts.cairo(
           color: theme.primaryColor,
           fontWeight: FontWeight.bold,
@@ -236,7 +239,8 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
         child: TextField(
           controller: _searchController,
           decoration: InputDecoration(
-            hintText: AppLocalizations.of(context)!.searchConversationsHint,
+            hintText: AppLocalizations.of(context)?.searchConversationsHint ??
+                'Search conversations...',
             hintStyle: GoogleFonts.cairo(color: Colors.grey[600]),
             prefixIcon: Icon(Icons.search, color: Colors.grey[600]),
             suffixIcon: _searchController.text.isNotEmpty
@@ -306,7 +310,8 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
                   onPressed: () {
                     safeAddEvent<ChatListBloc>(context, LoadChatListEvent());
                   },
-                  child: Text(AppLocalizations.of(context)!.tryAgain),
+                  child: Text(
+                      AppLocalizations.of(context)?.tryAgain ?? 'Try Again'),
                 ),
               ],
             ),
@@ -342,10 +347,13 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
                     color: Colors.grey[400],
                   ),
                   const SizedBox(height: 16),
-          Text(
-            _searchQuery.isNotEmpty
-              ? AppLocalizations.of(context)!.noMatchingConversations
-              : AppLocalizations.of(context)!.noConversationsYet,
+                  Text(
+                    _searchQuery.isNotEmpty
+                        ? AppLocalizations.of(context)
+                                ?.noMatchingConversations ??
+                            'No matching conversations'
+                        : AppLocalizations.of(context)?.noConversationsYet ??
+                            'No conversations yet',
                     style: GoogleFonts.cairo(
                       fontSize: 18,
                       color: Colors.grey[600],
@@ -354,8 +362,12 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
                   const SizedBox(height: 8),
                   Text(
                     _searchQuery.isNotEmpty
-                        ? AppLocalizations.of(context)!.trySearchingDifferentKeywords
-                        : AppLocalizations.of(context)!.startConversationWithProvider,
+                        ? AppLocalizations.of(context)
+                                ?.trySearchingDifferentKeywords ??
+                            'Try searching with different keywords'
+                        : AppLocalizations.of(context)
+                                ?.startConversationWithProvider ??
+                            'Start a conversation with a provider',
                     style: GoogleFonts.cairo(
                       fontSize: 14,
                       color: Colors.grey[500],
@@ -368,7 +380,8 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
                       onPressed: () {
                         Navigator.pushNamed(context, AppRoutes.services);
                       },
-                      child: Text(AppLocalizations.of(context)!.services),
+                      child: Text(
+                          AppLocalizations.of(context)?.services ?? 'Services'),
                     ),
                   ],
                 ],
@@ -420,7 +433,7 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
   }
 
   Future<void> _onRefresh() async {
-  safeAddEvent<ChatListBloc>(context, LoadChatListEvent());
+    safeAddEvent<ChatListBloc>(context, LoadChatListEvent());
   }
 
   void _markAllAsRead() {
@@ -449,13 +462,19 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
         if (mounted) {
           safeAddEvent<ChatListBloc>(context, LoadChatListEvent());
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(context)!.allChatsMarkedRead)),
+            SnackBar(
+                content: Text(
+                    AppLocalizations.of(context)?.allChatsMarkedRead ??
+                        'All chats marked as read')),
           );
         }
       } catch (_) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(context)!.failedToMarkChatsRead)),
+            SnackBar(
+                content: Text(
+                    AppLocalizations.of(context)?.failedToMarkChatsRead ??
+                        'Failed to mark chats as read')),
           );
         }
       }
@@ -480,17 +499,21 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                AppLocalizations.of(context)!.startNewConversation,
+                AppLocalizations.of(context)?.startNewConversation ??
+                    'Start New Conversation',
                 style: GoogleFonts.cairo(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 20),
-                ListTile(
+              ListTile(
                 leading: const Icon(Icons.search),
-                title: Text(AppLocalizations.of(context)!.findServiceProvider),
-                subtitle: Text(AppLocalizations.of(context)!.searchAndMessageProviders),
+                title: Text(AppLocalizations.of(context)?.findServiceProvider ??
+                    'Find Service Provider'),
+                subtitle: Text(
+                    AppLocalizations.of(context)?.searchAndMessageProviders ??
+                        'Search for and message service providers'),
                 onTap: () {
                   Navigator.pop(context);
                   Navigator.pushNamed(context, AppRoutes.providers);
@@ -498,8 +521,11 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
               ),
               ListTile(
                 leading: const Icon(Icons.history),
-                title: Text(AppLocalizations.of(context)!.fromRecentBookings),
-                subtitle: Text(AppLocalizations.of(context)!.messageProvidersFromBookings),
+                title: Text(AppLocalizations.of(context)?.fromRecentBookings ??
+                    'From Recent Bookings'),
+                subtitle: Text(AppLocalizations.of(context)
+                        ?.messageProvidersFromBookings ??
+                    'Message providers from your past bookings'),
                 onTap: () {
                   Navigator.pop(context);
                   _showRecentProviders(context);
@@ -507,8 +533,11 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
               ),
               ListTile(
                 leading: const Icon(Icons.support_agent),
-                title: Text(AppLocalizations.of(context)!.contactSupport),
-                subtitle: Text(AppLocalizations.of(context)!.getHelpFromSupport),
+                title: Text(AppLocalizations.of(context)?.contactSupport ??
+                    'Contact Support'),
+                subtitle: Text(
+                    AppLocalizations.of(context)?.getHelpFromSupport ??
+                        'Get help from our support team'),
                 onTap: () {
                   Navigator.pop(context);
                   Navigator.pushNamed(context, AppRoutes.contactSupport);
@@ -684,8 +713,8 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
                             // refresh this sheet by rebuilding
                             setState(() {});
                           },
-              child: const Text('Unblock',
-                style: TextStyle(color: Colors.red)),
+                          child: const Text('Unblock',
+                              style: TextStyle(color: Colors.red)),
                         ),
                       );
                     },
@@ -854,7 +883,7 @@ class _DashboardChatTabState extends State<DashboardChatTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(AppLocalizations.of(context)!.cancel),
+            child: Text(AppLocalizations.of(context)?.cancel ?? 'Cancel'),
           ),
           TextButton(
             onPressed: () async {

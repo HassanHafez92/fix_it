@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:fix_it/l10n/app_localizations.dart';
 import '../../domain/entities/notification_entity.dart';
 
-String getNotificationTypeDisplayName(BuildContext context, NotificationType type) {
+String getNotificationTypeDisplayName(
+    BuildContext context, NotificationType type) {
   final l10n = AppLocalizations.of(context)!;
   switch (type) {
     case NotificationType.bookingConfirmation:

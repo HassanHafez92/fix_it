@@ -35,7 +35,7 @@ class CancelBookingUseCase implements UseCase<void, CancelBookingParams> {
 
   @override
   Future<Either<Failure, void>> call(CancelBookingParams params) async {
-    return await repository.cancelBooking(
+    return repository.cancelBooking(
       bookingId: params.bookingId,
       reason: params.reason,
     );

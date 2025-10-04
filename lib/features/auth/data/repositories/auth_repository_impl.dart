@@ -94,12 +94,20 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
+
+  /// signIn
+  ///
+  /// @param email
+  /// @param password
+  /// Returns:
   Future<Either<Failure, UserEntity>> signIn({
     required String email,
     required String password,
   }) async {
     // Check network connectivity before attempting authentication
     // This prevents unnecessary Firebase calls and provides immediate feedback
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         // Attempt Firebase Authentication with provided credentials
@@ -137,7 +145,13 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// signInWithGoogle
+  ///
+  /// Returns:
   Future<Either<Failure, UserEntity>> signInWithGoogle() async {
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         await authService.signInWithGoogle();
@@ -161,6 +175,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// signUp
+  ///
+  /// @param email
+  /// @param password
+  /// @param fullName
+  /// @param phoneNumber
+  /// @param userType
+  /// Returns:
   Future<Either<Failure, UserEntity>> signUp({
     required String email,
     required String password,
@@ -168,6 +191,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String phoneNumber,
     required String userType,
   }) async {
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         await authService.signUpWithEmailAndPassword(
@@ -193,9 +218,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// signOut
+  ///
+  /// Returns:
   Future<Either<Failure, void>> signOut() async {
     // Check network connectivity for remote sign-out
     // Note: Local cleanup should always happen regardless of network status
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         // Step 1: Sign out from Firebase Authentication
@@ -254,14 +285,23 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// getCurrentUser
+  ///
+  /// Returns:
   Future<Either<Failure, UserEntity?>> getCurrentUser() async {
     try {
       // Check network connectivity to determine data source strategy
+      /// if
+      ///
       if (await networkInfo.isConnected) {
         // Network available: Fetch fresh user data from Firebase
         // This ensures we have the most up-to-date profile information
         // including any changes made on other devices or through admin console
         final userModel = await firebaseDataSource.getCurrentUser();
+
+        /// if
+        ///
         if (userModel != null) {
           await localDataSource.cacheUserData(userModel);
         }
@@ -285,9 +325,16 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// forgotPassword
+  ///
+  /// @param email
+  /// Returns:
   Future<Either<Failure, void>> forgotPassword({
     required String email,
   }) async {
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         await authService.resetPassword(email: email);
@@ -301,11 +348,20 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// updateProfile
+  ///
+  /// @param fullName
+  /// @param phoneNumber
+  /// @param profilePictureUrl
+  /// Returns:
   Future<Either<Failure, UserEntity>> updateProfile({
     required String fullName,
     String? phoneNumber,
     String? profilePictureUrl,
   }) async {
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         // Use AuthService to update the user profile document and auth profile
@@ -336,9 +392,16 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// changePassword
+  ///
+  /// @param newPassword
+  /// Returns:
   Future<Either<Failure, void>> changePassword({
     required String newPassword,
   }) async {
+    /// if
+    ///
     if (await networkInfo.isConnected) {
       try {
         // Delegate password change to the AuthService implementation
@@ -353,9 +416,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+
+  /// isUserLoggedIn
+  ///
+  /// Returns:
   Future<bool> isUserLoggedIn() async {
     try {
       // Determine authentication status based on network availability
+      /// if
+      ///
       if (await networkInfo.isConnected) {
         // Network available: check via AuthService for the current profile
         final profile = await authService.getCurrentUserProfile();

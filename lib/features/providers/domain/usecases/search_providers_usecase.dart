@@ -21,7 +21,7 @@ class SearchProvidersUseCase
   @override
   Future<Either<Failure, List<ProviderEntity>>> call(
       SearchProvidersParams params) async {
-    return await repository.searchProviders(
+    return repository.searchProviders(
       query: params.query,
       serviceCategory: params.serviceCategory,
       latitude: params.latitude,

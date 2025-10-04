@@ -23,12 +23,14 @@ part of 'client_signup_bloc.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// ClientSignUpEvent
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class ClientSignUpEvent extends Equatable {
+abstract
+
+    /// ClientSignUpEvent
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class ClientSignUpEvent extends Equatable {
   const ClientSignUpEvent();
 
   @override

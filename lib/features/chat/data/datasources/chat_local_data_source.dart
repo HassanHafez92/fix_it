@@ -92,7 +92,8 @@ class ChatLocalDataSourceImpl implements ChatLocalDataSource {
   }
 
   @override
-  Future<void> cacheChatMessages(String chatId, List<MessageModel> messages) async {
+  Future<void> cacheChatMessages(
+      String chatId, List<MessageModel> messages) async {
     // In a real app, this would save the messages for a specific chat to local storage
     // For now, we'll just store them in the in-memory cache
     final cacheKey = 'chat_messages_$chatId';

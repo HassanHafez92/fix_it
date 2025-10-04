@@ -40,15 +40,16 @@ class ServiceCategoryCard extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
@@ -61,7 +62,7 @@ class ServiceCategoryCard extends StatelessWidget {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1),
+              color: Colors.grey.withAlpha((0.1 * 255).round()),
               spreadRadius: 1,
               blurRadius: 4,
               offset: const Offset(0, 2),
@@ -80,7 +81,7 @@ class ServiceCategoryCard extends StatelessWidget {
                     topLeft: Radius.circular(12),
                     topRight: Radius.circular(12),
                   ),
-                  color: AppTheme.primaryColor.withOpacity(0.1),
+                  color: AppTheme.primaryColor.withAlpha((0.1 * 255).round()),
                 ),
                 child: imageUrl != null
                     ? CachedNetworkImage(

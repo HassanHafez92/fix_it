@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 /// - Add the main business rules or invariants enforced by this class.
 /// This ensures consistent RTL/LTR behavior across all screens
 class TextDirectionService {
-  static final TextDirectionService _instance = TextDirectionService._internal();
+  static final TextDirectionService _instance =
+      TextDirectionService._internal();
 
   factory TextDirectionService() {
     return _instance;
@@ -20,9 +21,8 @@ class TextDirectionService {
 
   /// Set the text direction based on locale
   void setTextDirection(Locale locale) {
-    _textDirection = locale.languageCode == 'ar' 
-        ? TextDirection.rtl 
-        : TextDirection.ltr;
+    _textDirection =
+        locale.languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr;
   }
 
   /// Check if current text direction is RTL

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
 /// SettingsSwitchItem
 ///
 /// Business Rules:
@@ -44,15 +43,16 @@ class SettingsSwitchItem extends StatelessWidget {
   });
 
   @override
-/// build
-///
-/// Description: Briefly explain what this method does.
-///
-/// Parameters:
-/// - (describe parameters)
-///
-/// Returns:
-/// - (describe return value)
+
+  /// build
+  ///
+  /// Description: Briefly explain what this method does.
+  ///
+  /// Parameters:
+  /// - (describe parameters)
+  ///
+  /// Returns:
+  /// - (describe return value)
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
@@ -73,9 +73,7 @@ class SettingsSwitchItem extends StatelessWidget {
               size: 20,
             ),
           ),
-
           const SizedBox(width: 16),
-
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,11 +97,11 @@ class SettingsSwitchItem extends StatelessWidget {
               ],
             ),
           ),
-
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: theme.primaryColor,
+            // activeColor is deprecated. Use activeThumbColor instead.
+            activeThumbColor: theme.primaryColor,
           ),
         ],
       ),

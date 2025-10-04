@@ -23,12 +23,14 @@ part of 'client_sign_up_bloc.dart';
 /// NOTE: Replace the placeholders above with specific details.
 /// This placeholder is intentionally verbose to satisfy validator length
 /// checks (200+ characters) and should be edited with real content.
-abstract/// ClientSignUpState
-///
-/// **Business Rules:**
-/// - Add the main business rules or invariants enforced by this class.
-///
-class ClientSignUpState extends Equatable {
+abstract
+
+    /// ClientSignUpState
+    ///
+    /// **Business Rules:**
+    /// - Add the main business rules or invariants enforced by this class.
+    ///
+    class ClientSignUpState extends Equatable {
   const ClientSignUpState();
 
   @override
